@@ -1,0 +1,35 @@
+{
+  "passed": 22,
+  "checks": [
+    "mobile detail action has a site-specific accessible name",
+    "browser emits an HTML download",
+    "download completion is successful",
+    "downloaded file has no runtime dependencies",
+    "status requests verification without claiming saved",
+    "filter rerender retains action",
+    "map variant action exports both stored positions",
+    "download action does not change map selection",
+    "no application exceptions",
+    "downloaded HTML renders while browser is offline",
+    "offline description matches stored description",
+    "offline file preserves both coordinates",
+    "source and snapshot dates are explicit",
+    "downloaded bytes cause zero HTTP or HTTPS requests",
+    "file has no executable or remote-resource elements",
+    "offline read-back has no browser exception",
+    "hostile text remains plain visible text",
+    "hostile data creates no executable DOM",
+    "unsupported browser offers visible open-and-save fallback",
+    "unsupported browser status explains limitation",
+    "fallback opens a readable self-contained reference",
+    "unavailable Blob URL API announces an accessible error"
+  ],
+  "limits": [
+    "Managed Chromium blocks file:// URLs (ERR_BLOCKED_BY_ADMINISTRATOR). Downloaded bytes rendered via setContent while offline; direct file:// reopening requires verification in an unrestricted browser."
+  ],
+  "fileURLVerified": false,
+  "browserVersion": "154.0.8037.57",
+  "datasetSha256": "68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a",
+  "downloadedHtmlSha256": "bd70dd64a7ffb657b19010cc6022f4c5467362f49c934e2253de993f0f5b2c61",
+  "output": "/tmp/jura-offline-reference-QpyTu5"
+}
