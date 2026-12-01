@@ -1,0 +1,28 @@
+.comparison-panel{margin-top:20px;padding:18px;min-width:0}
+.comparison-toolbar,.comparison-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comparison-toolbar{justify-content:space-between}
+.comparison-toolbar h2{font-size:18px;margin:0;color:#244c48}
+.comparison-toolbar p,.comparison-status,.comparison-explanation{font-size:13px;line-height:1.6;color:#496764;margin:6px 0}
+.comparison-selection{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:10px 0}
+.comparison-selection:empty{display:none}
+.comparison-selection li{display:flex;align-items:center;gap:8px;max-width:100%;padding:5px 8px;background:#edf5f2;border:1px solid #c9ddd6;border-radius:10px;font-size:13px;overflow-wrap:anywhere}
+.comparison-panel button,.comparison-select{min-height:44px}
+.comparison-panel button:disabled,.comparison-select:disabled{opacity:.55;cursor:default}
+.comparison-panel :focus-visible,.comparison-select:focus-visible{outline:3px solid #0b7568;outline-offset:3px}
+.comparison-card-shell{min-width:0;padding-bottom:10px;border:1px solid #dce6e5;border-radius:15px;background:white;align-self:start}
+.comparison-card-shell .site-card{border:0;border-radius:14px 14px 0 0;box-shadow:none}
+.comparison-select{margin:0 18px}
+.comparison-select[aria-pressed="true"]{background:#e1f2e9;border-color:#167256;color:#155b45}
+#comparison-view{border-top:1px solid #d4e2dd;margin-top:14px;padding-top:8px;scroll-margin-top:15px}
+#comparison-view[hidden]{display:none}
+#comparison-view>h3{font-size:19px;margin:10px 0}
+.comparison-field{border:1px solid #d6e3dd;border-radius:10px;overflow:hidden;margin-top:12px}
+.comparison-field>h4{margin:0;padding:10px 12px;background:#eaf2ee;font-size:14px;color:#254c44}
+.comparison-values{display:grid;grid-template-columns:repeat(var(--comparison-columns),minmax(0,1fr))}
+.comparison-value{padding:12px;min-width:0;overflow-wrap:anywhere;border-right:1px solid #d6e3dd}
+.comparison-value:last-child{border-right:0}
+.comparison-value h5{font-size:14px;color:#155e50;margin:0 0 8px}
+.comparison-value p,.comparison-value li{font-size:13px;line-height:1.65;margin:6px 0;white-space:pre-line}
+.comparison-value ul{margin:0;padding-left:18px}
+.comparison-value a{color:#116c5e;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:750px){.comparison-panel{padding:14px}.comparison-values{grid-template-columns:1fr}.comparison-value{border-right:0;border-bottom:1px solid #d6e3dd}.comparison-value:last-child{border-bottom:0}.comparison-actions{width:100%}.comparison-selection li{flex-wrap:wrap}.comparison-field>h4{position:static}}
