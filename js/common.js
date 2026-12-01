@@ -1,3 +1,4 @@
+import {briefingLinksHTML} from './briefing-links.js?v=20261201-1';
 import {sourceContextHTML} from './source-context.js?v=20261201-1';
 import {LAUNCH_WIND_DIRECTIONS,matchesLaunchWind} from './launch-wind.js?v=20261021-1';
 import {PLANNING_SECTIONS,returnPlanningHTML} from './return-planning.js?v=20261201-1';
@@ -79,7 +80,7 @@ export function detailHTML(r,pt=null,compact=false,data=null){
  const planning=returnPlanningHTML(r,{launchName:pt?.name||r.Startplatz,coordinates,maps,sourceURL:null},esc);
  return `${compact ? '' : `<div class="site-detail-head"><span class="priority p-${prio(r)}">${prio(r)}</span><div><div class="eyebrow">${esc(r.loc_class||'Startplatz')} · ${esc(r['Für dich']||'')}</div><h2>${esc(pt?.name||r.Startplatz)}</h2><div class="site-subline">${labelAltitude(pt?.alt??r['Höhe m'])} ü. M. · Startwind <strong>${esc(r.Startwind||'unbekannt')}</strong> · ${esc(r.schwierigkeit_kanonisch||'unbekannt')}</div></div></div>`}
  <div class="meta-strip"><span>Schwierigkeit <strong>${esc(r.schwierigkeit_kanonisch||'unbekannt')}</strong></span><span>Thermik <strong>${esc(r.Thermik||'–')}</strong></span><span>XC <strong>${esc(r.XC||'–')}</strong></span><span>Start-GPS <strong>${esc(coordinates)}</strong></span></div>
- ${variants}${sourceContextHTML(r,data)}${planning}${html}
+ ${variants}${sourceContextHTML(r,data)}${planning}${html}${briefingLinksHTML()}
  <p class="detail-disclaimer">Planungshilfe, keine Startfreigabe. Aktuelles Wetter, Luftraum, Betriebsregeln, Start und Landung vor jedem Flug prüfen.</p>`;
 }
 export function el(id){return document.getElementById(id)}

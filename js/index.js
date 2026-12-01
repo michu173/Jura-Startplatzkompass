@@ -1,6 +1,6 @@
 import {sourceStatusHTML} from './source-context.js?v=20261201-1';
 import {createPersonalUI} from './personal-ui.js?v=20261201-1';
-import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,badge,labelAltitude,detailHTML,renderError,DEFAULT_FILTERS,filtersFromSearch,writeFilters,sitePoints} from './common.js?v=20261201-2';
+import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,badge,labelAltitude,detailHTML,renderError,DEFAULT_FILTERS,filtersFromSearch,writeFilters,sitePoints} from './common.js?v=20261201-3';
 import {createComparison} from './comparison.js?v=20261201-1';
 const state=filtersFromSearch(window.location.search);
 let data,comparison,personal;

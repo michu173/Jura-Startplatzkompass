@@ -75,7 +75,8 @@ export async function boot({mobile=false,constructorError=false,missingLibrary=f
  // Personal controls are covered against a real DOM in personal-browser-check.html.
  const personalModule=new vm.SyntheticModule(['createPersonalUI'],function(){this.setExport('createPersonalUI',()=>({filter:rows=>rows,marker:()=>'',detailHTML:()=>'',bindDetails(){},refreshDetails(){},syncNavigation(){},reset(){}}));},{context});
  const sourceContextModule=new vm.SourceTextModule(fs.readFileSync(new URL('../js/source-context.js',import.meta.url),'utf8'),{context});
+ const briefingModule=new vm.SourceTextModule(fs.readFileSync(new URL('../js/briefing-links.js',import.meta.url),'utf8'),{context});
  const app=new vm.SourceTextModule(fs.readFileSync(new URL('../js/map.js',import.meta.url),'utf8'),{context});
- await app.link(specifier=>specifier.includes('source-context.js')?sourceContextModule:specifier.includes('personal-ui.js')?personalModule:specifier.includes('map-markers.js')?markerModule:specifier.includes('launch-wind.js')?windModule:specifier.includes('return-planning.js')?planningModule:common);await app.evaluate();
+ await app.link(specifier=>specifier.includes('briefing-links.js')?briefingModule:specifier.includes('source-context.js')?sourceContextModule:specifier.includes('personal-ui.js')?personalModule:specifier.includes('map-markers.js')?markerModule:specifier.includes('launch-wind.js')?windModule:specifier.includes('return-planning.js')?planningModule:common);await app.evaluate();
  return {map:instance,document,element:id=>document.getElementById(id),styles:styleButtons,priorities,backgrounds,media,data,location,get geoRequests(){return geoRequests;},completeStyle(){instance.emit('style.load');},tick(ms){for(const [id,timer] of [...timers])if(timer.ms<=ms){timers.delete(id);timer.fn();}}};
 }
