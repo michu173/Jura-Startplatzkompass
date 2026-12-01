@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><title>Personal controls browser acceptance</title><pre id="result">RUNNING</pre><div id="sandbox"></div><iframe id="app" style="width:390px;height:844px"></iframe><script type="module">
+import {createPersonalUI} from '../js/personal-ui.js';
+import {PERSONAL_KEY} from '../js/personal-data.js';
+const results=[],out=document.querySelector('#result'),frame=document.querySelector('#app');
+function check(value,label){if(!value)throw new Error(label);results.push(label);}
+function click(doc,selector){const node=doc.querySelector(selector);if(!node)throw new Error('Missing '+selector);node.click();}
+function input(doc,selector,value){const node=doc.querySelector(selector);if(typeof value==='boolean')node.checked=value;else node.value=value;node.dispatchEvent(new Event('input',{bubbles:true}));}
+async function wait(test){for(let i=0;i<200;i++){if(test())return;await new Promise(r=>setTimeout(r,25));}throw new Error('Timeout');}
+async function load(path){frame.src=path;await new Promise(resolve=>frame.onload=resolve);await wait(()=>frame.contentDocument.querySelector('[data-personal-filter]'));frame.contentWindow.confirm=()=>true;return frame.contentDocument;}
+try{
+ localStorage.removeItem(PERSONAL_KEY);localStorage.setItem('personal-test-unrelated','keep');
+ let doc=await load('../index.html?wind=N');
+ check(doc.querySelectorAll('.site-card').length===10,'compass keeps wind=N membership');
+ const site=doc.querySelector('.site-card'),id=Number(site.dataset.id);site.open=true;
+ const text='Zeile 1\n</textarea><img src=x onerror="window.pwned=true"> & persönlich';
+ input(doc,`#personal-note-${id}`,text);click(doc,'[data-personal-save]');click(doc,'[data-personal-favourite]');
+ check(JSON.parse(localStorage.getItem(PERSONAL_KEY)).sites[id].note===text,'multiline note persists exactly');
+ check(!frame.contentWindow.pwned&&!doc.querySelector('.personal-panel img'),'notes are text only');
+ input(doc,'[data-personal-filter]',true);
+ check(doc.querySelectorAll('.site-card').length===1,'favourites-only composes with wind filter');
+ check(frame.contentWindow.location.search.includes('wind=N')&&frame.contentWindow.location.search.includes('favourites=1'),'favourite view preserves wind URL');
+ input(doc,`#personal-note-${id}`,'unsaved draft');input(doc,'[data-personal-filter]',false);
+ check(doc.querySelector(`#personal-note-${id}`).value==='unsaved draft','filter rendering preserves unsaved note draft');
+ doc=await load('../index.html?favourites=1&wind=N');
+ check(doc.querySelectorAll('.site-card').length===1&&doc.querySelector(`[data-personal-note]`).value===text,'saved favourites and notes survive reload');
+ check(!doc.querySelector('.personal-panel img'),'saved markup remains escaped after reload');
+ const external=JSON.parse(localStorage.getItem(PERSONAL_KEY));external.sites[id].note='Von anderem Tab';localStorage.setItem(PERSONAL_KEY,JSON.stringify(external));
+ await wait(()=>doc.querySelector('[data-personal-note]').value==='Von anderem Tab');check(true,'cross-tab save refreshes clean editor');
+ input(doc,'[data-personal-note]','Lokaler Entwurf');external.sites[id].note=text;localStorage.setItem(PERSONAL_KEY,JSON.stringify(external));await new Promise(resolve=>setTimeout(resolve,75));
+ check(doc.querySelector('[data-personal-note]').value==='Lokaler Entwurf','cross-tab save preserves local unsaved draft');input(doc,'[data-personal-note]',text);
+ // Exercise the actual backup controls, including replacement confirmation.
+ const frameURL=frame.contentWindow.URL,originalCreate=frameURL.createObjectURL.bind(frameURL);let exported='';
+ frameURL.createObjectURL=blob=>{blob.text().then(text=>exported=text);return originalCreate(blob);};
+ click(doc,'[data-personal-export]');await wait(()=>exported);
+ check(JSON.parse(exported).sites[id].note===text,'export control downloads current personal schema');
+ async function importFile(contents){const transfer=new DataTransfer();transfer.items.add(new File([contents],'backup.json',{type:'application/json'}));const picker=doc.querySelector('[data-personal-import]');picker.files=transfer.files;picker.dispatchEvent(new Event('change',{bubbles:true}));await wait(()=>picker.value==='');}
+ const beforeImport=localStorage.getItem(PERSONAL_KEY);await importFile('{bad');
+ check(localStorage.getItem(PERSONAL_KEY)===beforeImport,'malformed file import preserves existing data');
+ await importFile(JSON.stringify({version:1,sites:{1:{favourite:true,note:'Importiert'},999:{favourite:true,note:'Unbekannt'}}}));
+ check(JSON.parse(localStorage.getItem(PERSONAL_KEY)).sites[1].note==='Importiert'&&!JSON.parse(localStorage.getItem(PERSONAL_KEY)).sites[999],'valid file import replaces with known IDs only');
+ click(doc,'#clear');check(doc.querySelectorAll('.site-card').length===29,'reset clears favourites and wind view');
+ check(!frame.contentWindow.location.search.includes('favourites'),'reset removes favourite URL flag');
+ // The same site entry backs both Schwengimatt positions.
+ localStorage.setItem(PERSONAL_KEY,JSON.stringify({version:1,sites:{10:{favourite:true,note:'Beide Startpositionen'}}}));
+ doc=await load('../karte.html?favourites=1&wind=N');
+ check(doc.querySelectorAll('.site-row').length===1,'map list applies favourites with wind filter');
+ click(doc,'.site-row');check(doc.querySelector('[data-personal-note]').value==='Beide Startpositionen','map shows shared personal note');
+ input(doc,'[data-personal-note]','Ungespeichert für beide Positionen');
+ click(doc,'[data-point-id="10-1"]');check(doc.querySelector('[data-personal-note]').value==='Ungespeichert für beide Positionen','variant switch preserves unsaved entry draft');
+ check(doc.querySelector('[data-personal-message]').textContent.includes('Ungespeichert'),'restored variant draft is explicitly unsaved');
+ click(doc,'#detail-close');click(doc,'.site-row');check(doc.querySelector('[data-personal-note]').value==='Ungespeichert für beide Positionen','closing and returning to site preserves unsaved draft');
+ click(doc,'#detail-close');input(doc,'[data-personal-filter]',false);
+ const other=Array.from(doc.querySelectorAll('.site-row')).find(row=>row.dataset.id!=='10');other.click();input(doc,'[data-personal-note]','Anderer Entwurf');click(doc,'#detail-close');
+ click(doc,'.site-row[data-id="10"]');check(doc.querySelector('[data-personal-note]').value==='Ungespeichert für beide Positionen','switching sites and returning preserves unsaved draft');
+ click(doc,'#detail-close');other.isConnected?other.click():click(doc,`.site-row[data-id="${other.dataset.id}"]`);check(doc.querySelector('[data-personal-note]').value==='Anderer Entwurf','separate site drafts stay independent');click(doc,'#detail-close');
+ input(doc,'[data-personal-filter]',true);click(doc,'.site-row');
+ input(doc,'[data-personal-note]','Bearbeitet');click(doc,'[data-personal-save]');check(JSON.parse(localStorage.getItem(PERSONAL_KEY)).sites[10].note==='Bearbeitet','map edits persist');
+ click(doc,'[data-personal-delete]');check(doc.querySelector('[data-personal-note]').value==='','delete note clears editor');
+ check(JSON.parse(localStorage.getItem(PERSONAL_KEY)).sites[10].favourite,'delete note retains favourite');
+ click(doc,'[data-personal-favourite]');check(doc.querySelectorAll('.site-row').length===0,'removing last favourite updates map membership');
+ check(doc.querySelector('#detail').getAttribute('aria-hidden')==='true','removing filtered selected site closes details');
+ check(localStorage.getItem('personal-test-unrelated')==='keep','unrelated browser storage survives edits');
+ // UI remains usable when the browser refuses localStorage access.
+ const descriptor=Object.getOwnPropertyDescriptor(window,'localStorage');
+ Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('blocked','SecurityError');}});
+ const sandbox=document.querySelector('#sandbox');const ui=createPersonalUI([{id:1,Startplatz:'Test'}],sandbox,()=>{});const detail=document.createElement('div');detail.innerHTML=ui.detailHTML({id:1,Startplatz:'Test'});sandbox.append(detail);ui.bindDetails(detail);
+ check(sandbox.textContent.includes('Speicher nicht verfügbar'),'storage-denied warning visible');
+ input(detail,'[data-personal-note]','Nur Sitzung');click(detail,'[data-personal-save]');click(detail,'[data-personal-favourite]');
+ check(ui.marker(1).includes('★')&&ui.detailHTML({id:1,Startplatz:'Test'}).includes('Nur Sitzung'),'storage-denied controls retain session changes');
+ Object.defineProperty(window,'localStorage',descriptor);
+ // Malformed stored data must not be replaced by normal edits.
+ localStorage.setItem(PERSONAL_KEY,'{broken');doc=await load('../index.html');
+ check(doc.querySelector('[data-personal-status]').textContent.includes('nicht lesbar'),'malformed-data warning visible');
+ click(doc,'[data-personal-favourite]');check(localStorage.getItem(PERSONAL_KEY)==='{broken','malformed storage remains untouched on edit');
+ click(doc,'[data-personal-clear]');check(localStorage.getItem(PERSONAL_KEY)===null,'explicit clear removes only feature storage');
+ check(localStorage.getItem('personal-test-unrelated')==='keep','clear keeps unrelated keys');
+ localStorage.removeItem('personal-test-unrelated');out.textContent=JSON.stringify({status:'PASS',checks:results.length,results},null,2);
+}catch(error){out.textContent=JSON.stringify({status:'FAIL',error:error.stack,results},null,2);}
+</script>

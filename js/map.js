@@ -1,3 +1,4 @@
+import {createPersonalUI} from './personal-ui.js?v=20261201-1';
 import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,suit,suitClass,detailHTML,sitePoints,renderError,labelAltitude,DEFAULT_FILTERS,filtersFromSearch,writeFilters} from './common.js?v=20261201-1';
 import {DIFFICULTY_COLORS,markerProperties,windImage} from './map-markers.js?v=20261021-2';
 const styles={
@@ -7,7 +8,7 @@ const styles={
 };
 const windImages=new Map();
 const state=filtersFromSearch(window.location.search);
-let db=null,map=null,allPoints=[],visible=[],selected=null,locationMarker=null,style='liberty',mapReady=false;
+let personal=null,db=null,map=null,allPoints=[],visible=[],selected=null,locationMarker=null,style='liberty',mapReady=false;
 const prefersLessMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
 let geojson={type:'FeatureCollection',features:[]};
 let loadTimer=null,initialViewFitted=false,lastFocus=null;
@@ -48,9 +49,9 @@ function addLayers(){
  for(const layer of layers)if(!map.getLayer(layer.id))map.addLayer(layer);
 }
 function syncMap(){if(!db)return;geojson=pointsAsGeoJSON(visible);if(map&&map.getSource('launches')){restoreWindImages();map.getSource('launches').setData(geojson);}}
-function rowsHTML(rows){return rows.map(r=>`<button type="button" class="site-row ${selected?.site.id===r.id?'active':''}" data-id="${r.id}"><span class="priority p-${prio(r)}">${prio(r)}</span><span style="flex:1;min-width:0"><span class="row-title">${esc(r.Startplatz)}</span><span class="row-sub">${labelAltitude(r['Höhe m'])} · Startwind ${esc(r.Startwind)} · ${esc(r.loc_class)}</span>${state.weather?`<span class="row-weather"><span class="suit ${suitClass(suit(r,state.weather))}">${esc(suit(r,state.weather))}</span></span>`:''}</span><span class="row-arrow">›</span></button>`).join('');}
+function rowsHTML(rows){return rows.map(r=>`<button type="button" class="site-row ${selected?.site.id===r.id?'active':''}" data-id="${r.id}"><span class="priority p-${prio(r)}">${prio(r)}</span><span style="flex:1;min-width:0"><span class="row-title">${esc(r.Startplatz)}${esc(personal?.marker(r.id)||'')}</span><span class="row-sub">${labelAltitude(r['Höhe m'])} · Startwind ${esc(r.Startwind)} · ${esc(r.loc_class)}</span>${state.weather?`<span class="row-weather"><span class="suit ${suitClass(suit(r,state.weather))}">${esc(suit(r,state.weather))}</span></span>`:''}</span><span class="row-arrow">›</span></button>`).join('');}
 function updateList(){
- visible=sortAndFilter(db.sites,state,db.comparison_issues);
+ visible=personal.filter(sortAndFilter(db.sites,state,db.comparison_issues));
  el('count').textContent=`${visible.length} / ${db.sites.length}`;
  el('site-list').innerHTML=visible.length?rowsHTML(visible):'<div class="empty" style="margin:10px">Keine passenden Startplätze. Filter ändern.</div>';
  el('site-list').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>openSiteById(Number(b.dataset.id),true)));
@@ -63,7 +64,8 @@ function updateList(){
 function closeDetail(){if(!selected)return;selected=null;el('detail').classList.remove('visible');el('detail').setAttribute('aria-hidden','true');el('shade').classList.remove('visible');document.body.classList.remove('details-open');detailMode();syncMap();updateSelection();(lastFocus?.isConnected?lastFocus:el('search')).focus({preventScroll:true});}
 function openPoint(pt,fly,variantFocus=false){
  if(!pt)return;if(!selected)lastFocus=document.activeElement===document.body?el('search'):document.activeElement;selected=pt;
- el('detail-content').innerHTML=detailHTML(pt.site,pt);
+ el('detail-content').innerHTML=detailHTML(pt.site,pt)+personal.detailHTML(pt.site);
+ personal.bindDetails(el('detail-content'));
  el('detail').classList.add('visible');el('detail').setAttribute('aria-hidden','false');el('shade').classList.add('visible');document.body.classList.add('details-open');
  el('detail').querySelector('.detail-scroll').scrollTop=0;
  el('detail-content').querySelectorAll('[data-point-id]').forEach(b=>b.addEventListener('click',()=>openPoint(allPoints.find(p=>p.id===b.dataset.pointId),true,true)));
@@ -98,10 +100,10 @@ function initialiseMap(){
 function setStyle(next){if(!styles[next]||(next===style&&mapReady))return;style=next;document.querySelectorAll('[data-style]').forEach(b=>{b.classList.toggle('active',b.dataset.style===style);b.setAttribute('aria-pressed',String(b.dataset.style===style));});if(!map)return;beginMapLoad();try{map.setStyle(styles[style],{diff:false});}catch(error){console.error(error);showError('Der Kartenstil konnte nicht gewechselt werden. Bitte erneut versuchen.');}}
 for(const input of ['search','weather','launchWind','access','onlySuitable'])el(input).addEventListener('input',applyFilters);
 el('priorities').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.priority=b.dataset.priority;el('priorities').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));updateList();}));
-el('reset').addEventListener('click',()=>{el('search').value='';el('weather').value='';el('launchWind').value='';el('access').value='';el('onlySuitable').checked=DEFAULT_FILTERS.onlySuitable;state.priority='';state.sort=DEFAULT_FILTERS.sort;applyFilters();fitVisible();});
+el('reset').addEventListener('click',()=>{personal?.reset();el('search').value='';el('weather').value='';el('launchWind').value='';el('access').value='';el('onlySuitable').checked=DEFAULT_FILTERS.onlySuitable;state.priority='';state.sort=DEFAULT_FILTERS.sort;applyFilters();fitVisible();});
 for(const id of ['back','detail-close'])el(id).addEventListener('click',closeDetail);
 el('shade').addEventListener('click',closeDetail);
-document.addEventListener('keydown',e=>{if(!selected)return;if(e.key==='Escape'){e.preventDefault();closeDetail();}if(e.key==='Tab'&&mobile.matches){const items=[...el('detail').querySelectorAll('button:not(:disabled),a[href]')];const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
+document.addEventListener('keydown',e=>{if(!selected)return;if(e.key==='Escape'){e.preventDefault();closeDetail();}if(e.key==='Tab'&&mobile.matches){const items=[...el('detail').querySelectorAll('button:not(:disabled),a[href],textarea:not(:disabled),input:not(:disabled),select:not(:disabled)')];const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
 el('zoom-in').addEventListener('click',()=>map?.zoomIn({duration:prefersLessMotion?0:360}));
 el('zoom-out').addEventListener('click',()=>map?.zoomOut({duration:prefersLessMotion?0:360}));
 el('fit').addEventListener('click',fitVisible);
@@ -109,7 +111,7 @@ el('locate').addEventListener('click',()=>{if(!mapReady)return;if(!navigator.geo
 document.querySelectorAll('[data-style]').forEach(b=>b.addEventListener('click',()=>setStyle(b.dataset.style)));
 controlsReady(false);
 try{
- db=await loadData();allPoints=db.sites.flatMap(sitePoints);matchWeatherChoices(el('weather'),db.weatherkeys||[]);if(!db.weatherkeys.includes(state.weather))state.weather='';for(const [id,key] of Object.entries({search:'query',weather:'weather',launchWind:'launchWind',access:'access'}))el(id).value=state[key];el('onlySuitable').checked=state.onlySuitable;document.querySelectorAll('[data-point-total]').forEach(e=>e.textContent=allPoints.length);updateList();
+ db=await loadData();personal=createPersonalUI(db.sites,el('personal-tools'),kind=>{updateList();if(kind==='replace'&&selected)openPoint(selected,false);if(kind==='external')personal.refreshDetails(el('detail-content'));});allPoints=db.sites.flatMap(sitePoints);matchWeatherChoices(el('weather'),db.weatherkeys||[]);if(!db.weatherkeys.includes(state.weather))state.weather='';for(const [id,key] of Object.entries({search:'query',weather:'weather',launchWind:'launchWind',access:'access'}))el(id).value=state[key];el('onlySuitable').checked=state.onlySuitable;document.querySelectorAll('[data-point-total]').forEach(e=>e.textContent=allPoints.length);updateList();
  // CDN failures, including failed fallback, must not block the rest of the website.
  if(!window.maplibregl){await new Promise(resolve=>{let i=0;const interval=setInterval(()=>{if(window.maplibregl||++i>=30){clearInterval(interval);resolve();}},100);});}
  initialiseMap();
