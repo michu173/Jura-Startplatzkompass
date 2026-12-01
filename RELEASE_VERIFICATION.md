@@ -1,4 +1,14 @@
-# Published release — 1 December 2026
+# Planning features release — 1 December 2026
+
+[PRs #9–#14](https://github.com/michu173/Jura-Startplatzkompass/pull/14) merged in order for the planning features release at `11724e7e6741dd54ae5fd95d40d133b6e55eab56`. [Stability tests](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46646129036) and [GitHub Pages](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46646127458) succeeded for that commit. The site is available at [Jura Startplatzkompass](https://michu173.github.io/Jura-Startplatzkompass/).
+
+20 runtime and data files matched the published bytes across 40 URLs, including cache-versioned references. The canonical dataset SHA-256 remains `68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a`.
+
+All 58 Node regressions passed. On the public site, 15 Chromium/SwiftShader WebGL checks and 14 end-to-end feature checks passed across desktop and responsive viewports. Checks covered the three map styles, all 30 individual launch positions, the 11.5 wind-fan threshold, rapid style switches, both Schwengimatt variants, filter navigation and reset. The feature checks covered return planning, comparison, local notes and favourites, source uncertainty, official briefing links and offline downloads. The map also restored keyboard focus to the launch row after a favourite change.
+
+Chromium downloaded the offline sheet and rendered the saved bytes with networking disabled and zero outgoing requests. Managed Chromium policy blocked direct file opening. Direct local-file reopening and native iPhone Safari remain unverified. See [the verification record](docs/planning-release-20261201.json) for the exact merge commits, URLs, file hashes and named browser checks.
+
+# Earlier marker and launch-wind release — 1 December 2026
 
 Marker PR #6 and launch-wind PR #7 are merged and published. Main runtime is `2f2d3382aa9f041c2127de21b0d93f22ddda01bf` (marker merge `c91177dde0f5f2a5266d847f4c65accb39b8d2db`). [Stability tests](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46604670572) and [Pages](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46604668467) succeeded for the exact final merge.
 
