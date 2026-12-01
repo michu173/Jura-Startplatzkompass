@@ -53,8 +53,12 @@ function rowsHTML(rows){return rows.map(r=>`<button type="button" class="site-ro
 function updateList(){
  visible=personal.filter(sortAndFilter(db.sites,state,db.comparison_issues));
  el('count').textContent=`${visible.length} / ${db.sites.length}`;
+ const returnRowId=selected&&lastFocus?.classList.contains('site-row')?lastFocus.dataset.id:null;
  el('site-list').innerHTML=visible.length?rowsHTML(visible):'<div class="empty" style="margin:10px">Keine passenden Startplätze. Filter ändern.</div>';
- el('site-list').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>openSiteById(Number(b.dataset.id),true)));
+ el('site-list').querySelectorAll('[data-id]').forEach(b=>{
+  if(b.dataset.id===returnRowId)lastFocus=b;
+  b.addEventListener('click',()=>openSiteById(Number(b.dataset.id),true));
+ });
  el('side-desc').textContent=state.weather?`Wetterlage: ${state.weather}. Startwind am Start gesondert prüfen.`:'Auf Startplätze tippen oder auf der Karte auswählen.';
  syncMap();
  if(selected&&!visible.some(r=>r.id===selected.site.id))closeDetail();
