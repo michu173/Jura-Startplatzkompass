@@ -1,5 +1,6 @@
+import {bindOfflineReferences} from './offline-reference.js?v=20261201-1';
 import {createPersonalUI} from './personal-ui.js?v=20261201-1';
-import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,suit,suitClass,detailHTML,sitePoints,renderError,labelAltitude,DEFAULT_FILTERS,filtersFromSearch,writeFilters} from './common.js?v=20261201-3';
+import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,suit,suitClass,detailHTML,sitePoints,renderError,labelAltitude,DEFAULT_FILTERS,filtersFromSearch,writeFilters} from './common.js?v=20261201-4';
 import {DIFFICULTY_COLORS,markerProperties,windImage} from './map-markers.js?v=20261021-2';
 const styles={
  liberty:'https://tiles.openfreemap.org/styles/liberty',
@@ -9,6 +10,7 @@ const styles={
 const windImages=new Map();
 const state=filtersFromSearch(window.location.search);
 let personal=null,db=null,map=null,allPoints=[],visible=[],selected=null,locationMarker=null,style='liberty',mapReady=false;
+bindOfflineReferences(el('detail-content'),()=>db);
 const prefersLessMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
 let geojson={type:'FeatureCollection',features:[]};
 let loadTimer=null,initialViewFitted=false,lastFocus=null;
