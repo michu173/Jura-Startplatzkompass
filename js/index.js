@@ -1,4 +1,4 @@
-import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,badge,labelAltitude,detailHTML,renderError,DEFAULT_FILTERS,filtersFromSearch,writeFilters,sitePoints} from './common.js?v=20261022-1';
+import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,badge,labelAltitude,detailHTML,renderError,DEFAULT_FILTERS,filtersFromSearch,writeFilters,sitePoints} from './common.js?v=20261201-1';
 const state=filtersFromSearch(window.location.search);
 let data;
 function cardHTML(r){
