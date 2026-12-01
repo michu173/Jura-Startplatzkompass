@@ -1,29 +1,29 @@
 # Ordered feature backlog
 
-## Published baseline
+## Markers and launch-wind filter
 
 [PR #6](https://github.com/michu173/Jura-Startplatzkompass/pull/6) published individual launch markers at every zoom. Colour shows stored difficulty, A–D shows personal priority, and wind fans appear from zoom 11.5. [PR #7](https://github.com/michu173/Jura-Startplatzkompass/pull/7) published task 1, the shared launch-wind filter with responsive controls, URL/navigation persistence and reset. It preserves exclusions, uncertainty and unknown directions.
 
-The published runtime comes from `2f2d3382aa9f041c2127de21b0d93f22ddda01bf`. The release evidence is on main at `871ad70bdd81c96bc306e66feb9df17a757b9fde` after [PR #8](https://github.com/michu173/Jura-Startplatzkompass/pull/8). [CI](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46605646942) and [Pages](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46605645468) succeeded for that commit. All nine public runtime/data files and both release evidence files match main. See [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) for the 15 published Chromium/WebGL checks.
+The marker and wind-filter release runtime came from `2f2d3382aa9f041c2127de21b0d93f22ddda01bf`. The release evidence is on main at `871ad70bdd81c96bc306e66feb9df17a757b9fde` after [PR #8](https://github.com/michu173/Jura-Startplatzkompass/pull/8). [CI](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46605646942) and [Pages](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46605645468) succeeded for that commit. All nine public runtime/data files and both release evidence files match main. See [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) for the 15 published Chromium/WebGL checks.
 
-## Draft PRs in review order
+## Published planning features
 
-Each PR targets the branch immediately above it, starting with main for task 2. All six are implemented and awaiting review. The SHA column pins the tested code.
+All six PRs merged into main in order. The production runtime commit is `11724e7e6741dd54ae5fd95d40d133b6e55eab56`. The table pins the merged commits.
 
-| Task | Branch | Tested commit | PR |
+| Task | Branch | Merge commit | PR |
 | --- | --- | --- | --- |
-| 2. Independent return-to-car planning | `feature/return-planning` | `88d514b6b2cf27e58cd45d22f7fd11cc5f5818be` | [#9](https://github.com/michu173/Jura-Startplatzkompass/pull/9) |
-| 3. Compare up to three sites | `feature/site-comparison` | `e0dd056c9b5c8aff7f126644e818ef531f387b0c` | [#10](https://github.com/michu173/Jura-Startplatzkompass/pull/10) |
-| 4. Device-local favourites and notes | `feature/favourites-notes` | `7b683c331e0b356db57a4482e88a9a3a902586ea` | [#11](https://github.com/michu173/Jura-Startplatzkompass/pull/11) |
-| 5. Source dates and unresolved evidence | `feature/source-context` | `b6a881daf50d705ca50c262cf6aa4a999085f950` | [#12](https://github.com/michu173/Jura-Startplatzkompass/pull/12) |
-| 6. Official weather and airspace links | `feature/briefing-links` | `ed4553a82d19229320444b73816eb8ba3348c818` | [#13](https://github.com/michu173/Jura-Startplatzkompass/pull/13) |
-| 7. Offline site reference sheets | `feature/offline-reference` | `2d28d7b03a9524e58867d8617d6858a2e0522249` | [#14](https://github.com/michu173/Jura-Startplatzkompass/pull/14) |
+| 2. Independent return-to-car planning | `feature/return-planning` | `8f63a432bfb3d1e1a96dc2f5075cb8abbfbd586c` | [#9](https://github.com/michu173/Jura-Startplatzkompass/pull/9) |
+| 3. Compare up to three sites | `feature/site-comparison` | `b90318afd5f4db064368b8df005f888ee4699b2e` | [#10](https://github.com/michu173/Jura-Startplatzkompass/pull/10) |
+| 4. Device-local favourites and notes | `feature/favourites-notes` | `131a9722e473e1fd80ddb5416cde93fa34750dba` | [#11](https://github.com/michu173/Jura-Startplatzkompass/pull/11) |
+| 5. Source dates and unresolved evidence | `feature/source-context` | `f4dd6b1f3a9f197d0a4fb1337909c262a077448d` | [#12](https://github.com/michu173/Jura-Startplatzkompass/pull/12) |
+| 6. Official weather and airspace links | `feature/briefing-links` | `83995aca52922ffd61223dc1b13d133a4d90843b` | [#13](https://github.com/michu173/Jura-Startplatzkompass/pull/13) |
+| 7. Offline site reference sheets | `feature/offline-reference` | `11724e7e6741dd54ae5fd95d40d133b6e55eab56` | [#14](https://github.com/michu173/Jura-Startplatzkompass/pull/14) |
 
 ## Combined verification on 1 December 2026
 
 - All 58 named Node regressions passed. The canonical data still has SHA-256 `68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a`.
 - All 15 local Chromium 154.0.8037.57 / SwiftShader WebGL checks passed with live map providers. These covered the three basemaps, 30 individual positions, the 11.5 threshold, rapid style changes, variants, wind filtering, navigation, reset and phone/tablet layouts.
-- Feature-specific Chromium runs covered seven return-planning cases, 45 comparison checks, 42 favourites/notes checks, 32 comparison/favourites interaction checks, six source cases, four briefing cases and 22 offline checks. Counts describe the individual runs and can overlap. Responsive layouts used browser viewport emulation.
+- Feature-specific Chromium runs covered seven return-planning cases, 45 comparison checks, 43 favourites/notes checks, 32 comparison/favourites interaction checks, six source cases, four briefing cases and 22 offline checks. Counts describe the individual runs and can overlap. Responsive layouts used browser viewport emulation.
 - Chromium saved the offline HTML and rendered the downloaded bytes with networking disabled. Managed Chromium policy blocked direct `file://` navigation. Direct reopening and native iPhone Safari remain unverified.
 
-Next step is to review [PR #9](https://github.com/michu173/Jura-Startplatzkompass/pull/9) first, then each dependent PR in order. Merge and production deployment of tasks 2–7 require user authorization. After any release, verify CI and Pages for the exact main SHA, check public file parity, and rerun the shipped browser flows.
+All 58 Node regressions passed. On the public site, 15 Chromium/SwiftShader WebGL checks and 14 end-to-end feature checks passed across desktop and responsive viewports. See [release verification](RELEASE_VERIFICATION.md) for deployment and published file parity.

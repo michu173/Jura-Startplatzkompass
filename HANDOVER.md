@@ -1,6 +1,6 @@
 # Current published release — 1 December 2026
 
-Marker PR #6 and wind-filter PR #7 are merged and deployed at main `2f2d3382aa9f041c2127de21b0d93f22ddda01bf`. CI/Pages succeeded; all nine published runtime/data files match, all 27 regressions and 15 fresh actual public Chromium/SwiftShader WebGL checks passed. Dataset bytes remain unchanged. See RELEASE_VERIFICATION.md and docs/release-20261201.json. Older candidate/not-published and quota checkpoint statements below are historical. Backlog tasks 2–7 are available as six stacked draft PRs. The combined stack passed 58 Node regressions and 15 local live-provider Chromium/WebGL checks. See [FEATURE_ROADMAP.md](FEATURE_ROADMAP.md) for the exact branches and commits, feature-specific browser checks, device limits and review order.
+Tasks 1–7 are live. The planning runtime is `11724e7e6741dd54ae5fd95d40d133b6e55eab56` after merging PRs #9–#14. CI and Pages succeeded. 20 runtime and data files matched the published bytes across 40 URLs, including cache-versioned references. All 58 Node regressions passed. On the public site, 15 Chromium/SwiftShader WebGL checks and 14 end-to-end feature checks passed across desktop and responsive viewports. The canonical dataset and map providers are unchanged. See [FEATURE_ROADMAP.md](FEATURE_ROADMAP.md) for merge commits and [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) for evidence and remaining device checks.
 
 # Marker feature candidate — not yet published
 

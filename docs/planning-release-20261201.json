@@ -1,0 +1,484 @@
+{
+  "main": "11724e7e6741dd54ae5fd95d40d133b6e55eab56",
+  "pull_requests": [
+    {
+      "number": 9,
+      "head": "88d514b6b2cf27e58cd45d22f7fd11cc5f5818be",
+      "merge": "8f63a432bfb3d1e1a96dc2f5075cb8abbfbd586c",
+      "treeVerified": true
+    },
+    {
+      "number": 10,
+      "head": "e0dd056c9b5c8aff7f126644e818ef531f387b0c",
+      "merge": "b90318afd5f4db064368b8df005f888ee4699b2e",
+      "treeVerified": true
+    },
+    {
+      "number": 11,
+      "head": "1e90516637f34a9cb807615af9c69aa450e69cb0",
+      "merge": "131a9722e473e1fd80ddb5416cde93fa34750dba",
+      "treeVerified": true
+    },
+    {
+      "number": 12,
+      "head": "e27e2f12bc93886a0e97c51df5668b095b7af017",
+      "merge": "f4dd6b1f3a9f197d0a4fb1337909c262a077448d",
+      "treeVerified": true
+    },
+    {
+      "number": 13,
+      "head": "a90c594f233aeec5fde5a42ed678d520e0f31a13",
+      "merge": "83995aca52922ffd61223dc1b13d133a4d90843b",
+      "treeVerified": true
+    },
+    {
+      "number": 14,
+      "head": "72937e231cee6dced57686fcb9e14a8716e5d955",
+      "merge": "11724e7e6741dd54ae5fd95d40d133b6e55eab56",
+      "treeVerified": true
+    }
+  ],
+  "ci_url": "https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46646129036",
+  "pages_url": "https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46646127458",
+  "data_sha256": "68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a",
+  "public_parity": {
+    "main": "11724e7e6741dd54ae5fd95d40d133b6e55eab56",
+    "website": "https://michu173.github.io/Jura-Startplatzkompass/",
+    "at": "2026-12-01T12:27:29.761428+00:00",
+    "runtime_files": 20,
+    "public_urls": 40,
+    "files": [
+      {
+        "url": "comparison.css",
+        "file": "comparison.css",
+        "status": 200,
+        "sha256": "05e9f63598733453026c5333999982de81d3f84f7bc9536aa8025135776ad234",
+        "matches_main": true
+      },
+      {
+        "url": "css/briefing-links.css",
+        "file": "css/briefing-links.css",
+        "status": 200,
+        "sha256": "51c7865372233d120acae441827659c66dee66ccd2e16b7b1803dccb33b8fd64",
+        "matches_main": true
+      },
+      {
+        "url": "daten/startplaetze.json",
+        "file": "daten/startplaetze.json",
+        "status": 200,
+        "sha256": "68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a",
+        "matches_main": true
+      },
+      {
+        "url": "index.html",
+        "file": "index.html",
+        "status": 200,
+        "sha256": "d5e7754666f718970d120cafc07aae06434a7107d968cc3548b613fc604b4d84",
+        "matches_main": true
+      },
+      {
+        "url": "js/briefing-links.js",
+        "file": "js/briefing-links.js",
+        "status": 200,
+        "sha256": "41e9075cf30368868aab240411846f2c936965fa8661791b38d203fa8c6c75c2",
+        "matches_main": true
+      },
+      {
+        "url": "js/common.js",
+        "file": "js/common.js",
+        "status": 200,
+        "sha256": "b0f5a5002896466e3092298cdf7fac785e7705b62bf6d65dd5a4c266740af2d3",
+        "matches_main": true
+      },
+      {
+        "url": "js/comparison.js",
+        "file": "js/comparison.js",
+        "status": 200,
+        "sha256": "ae6ac30340651185ac9735ef7c34b068285d62bb0c7aac74858751666af84800",
+        "matches_main": true
+      },
+      {
+        "url": "js/index.js",
+        "file": "js/index.js",
+        "status": 200,
+        "sha256": "99d58dc4d63b82b7e12b19103252c7b8bffdf32fadabdd0f7a0523c8a5729a6e",
+        "matches_main": true
+      },
+      {
+        "url": "js/launch-wind.js",
+        "file": "js/launch-wind.js",
+        "status": 200,
+        "sha256": "f5532b9271b409c3d79525fd8da24d8b6a94adeac64297ab0d8c3fe38e3a5e97",
+        "matches_main": true
+      },
+      {
+        "url": "js/map-markers.js",
+        "file": "js/map-markers.js",
+        "status": 200,
+        "sha256": "4c6829b393b9635b20ba2b3b8f44c1e7a9426da20036bbb2a5d3b96a0e9996b8",
+        "matches_main": true
+      },
+      {
+        "url": "js/map.js",
+        "file": "js/map.js",
+        "status": 200,
+        "sha256": "f68b8c2a64fe838cbda4ee650859c0bc1e1be7d91b711aac28b414a25868a897",
+        "matches_main": true
+      },
+      {
+        "url": "js/offline-reference.js",
+        "file": "js/offline-reference.js",
+        "status": 200,
+        "sha256": "a4a4df8d0acecea881d4ac0718a1dd082d358b2d4a2d20397eabea58628ba2e0",
+        "matches_main": true
+      },
+      {
+        "url": "js/personal-data.js",
+        "file": "js/personal-data.js",
+        "status": 200,
+        "sha256": "db949fdddad64b558a479df65fbc245ef5f8897797fc0d9a85e51bdad6619c4d",
+        "matches_main": true
+      },
+      {
+        "url": "js/personal-ui.js",
+        "file": "js/personal-ui.js",
+        "status": 200,
+        "sha256": "280e8f3d3c08b36c16c3af508a8da062b6f1b520057f2bce66aaf02a3f9debb2",
+        "matches_main": true
+      },
+      {
+        "url": "js/return-planning.js",
+        "file": "js/return-planning.js",
+        "status": 200,
+        "sha256": "ee8dfdccd0485f7e3e9d1977caf17e2442dc9565608f4d2a67908d30bc4bc598",
+        "matches_main": true
+      },
+      {
+        "url": "js/source-context.js",
+        "file": "js/source-context.js",
+        "status": 200,
+        "sha256": "dcb7d4e0886b51fbb0c71198c414e705f9beaed8822b811e6cc98d869de9ff5b",
+        "matches_main": true
+      },
+      {
+        "url": "karte.html",
+        "file": "karte.html",
+        "status": 200,
+        "sha256": "f88212c2023dfbb0336a6baf970428fda7d2d50fde36b3c40d657b5d8d663774",
+        "matches_main": true
+      },
+      {
+        "url": "return-planning.css",
+        "file": "return-planning.css",
+        "status": 200,
+        "sha256": "32cd22d09971eae1528bd23deec05e925cb150a964e66b8ce160e0de1abad811",
+        "matches_main": true
+      },
+      {
+        "url": "source-context.css",
+        "file": "source-context.css",
+        "status": 200,
+        "sha256": "a5cb3f605c2a5cceadb7f75aa785d9e8074a2da5e4a09bf49847d02185f82cf1",
+        "matches_main": true
+      },
+      {
+        "url": "styles.css",
+        "file": "styles.css",
+        "status": 200,
+        "sha256": "923bc12c8dd135be04213133555dd5c7b701fb4a28fa0173c472ed789629e5ac",
+        "matches_main": true
+      },
+      {
+        "url": "",
+        "file": "index.html",
+        "status": 200,
+        "sha256": "d5e7754666f718970d120cafc07aae06434a7107d968cc3548b613fc604b4d84",
+        "matches_main": true
+      },
+      {
+        "url": "styles.css?v=20261201-1",
+        "file": "styles.css",
+        "status": 200,
+        "sha256": "923bc12c8dd135be04213133555dd5c7b701fb4a28fa0173c472ed789629e5ac",
+        "matches_main": true
+      },
+      {
+        "url": "comparison.css?v=20261201-1",
+        "file": "comparison.css",
+        "status": 200,
+        "sha256": "05e9f63598733453026c5333999982de81d3f84f7bc9536aa8025135776ad234",
+        "matches_main": true
+      },
+      {
+        "url": "return-planning.css?v=20261201-1",
+        "file": "return-planning.css",
+        "status": 200,
+        "sha256": "32cd22d09971eae1528bd23deec05e925cb150a964e66b8ce160e0de1abad811",
+        "matches_main": true
+      },
+      {
+        "url": "source-context.css?v=20261201-1",
+        "file": "source-context.css",
+        "status": 200,
+        "sha256": "a5cb3f605c2a5cceadb7f75aa785d9e8074a2da5e4a09bf49847d02185f82cf1",
+        "matches_main": true
+      },
+      {
+        "url": "css/briefing-links.css?v=20261201-1",
+        "file": "css/briefing-links.css",
+        "status": 200,
+        "sha256": "51c7865372233d120acae441827659c66dee66ccd2e16b7b1803dccb33b8fd64",
+        "matches_main": true
+      },
+      {
+        "url": "js/index.js?v=20261201-6",
+        "file": "js/index.js",
+        "status": 200,
+        "sha256": "99d58dc4d63b82b7e12b19103252c7b8bffdf32fadabdd0f7a0523c8a5729a6e",
+        "matches_main": true
+      },
+      {
+        "url": "js/offline-reference.js?v=20261201-1",
+        "file": "js/offline-reference.js",
+        "status": 200,
+        "sha256": "a4a4df8d0acecea881d4ac0718a1dd082d358b2d4a2d20397eabea58628ba2e0",
+        "matches_main": true
+      },
+      {
+        "url": "js/briefing-links.js?v=20261201-1",
+        "file": "js/briefing-links.js",
+        "status": 200,
+        "sha256": "41e9075cf30368868aab240411846f2c936965fa8661791b38d203fa8c6c75c2",
+        "matches_main": true
+      },
+      {
+        "url": "js/source-context.js?v=20261201-1",
+        "file": "js/source-context.js",
+        "status": 200,
+        "sha256": "dcb7d4e0886b51fbb0c71198c414e705f9beaed8822b811e6cc98d869de9ff5b",
+        "matches_main": true
+      },
+      {
+        "url": "js/launch-wind.js?v=20261021-1",
+        "file": "js/launch-wind.js",
+        "status": 200,
+        "sha256": "f5532b9271b409c3d79525fd8da24d8b6a94adeac64297ab0d8c3fe38e3a5e97",
+        "matches_main": true
+      },
+      {
+        "url": "js/return-planning.js?v=20261201-1",
+        "file": "js/return-planning.js",
+        "status": 200,
+        "sha256": "ee8dfdccd0485f7e3e9d1977caf17e2442dc9565608f4d2a67908d30bc4bc598",
+        "matches_main": true
+      },
+      {
+        "url": "js/common.js?v=20261022-1",
+        "file": "js/common.js",
+        "status": 200,
+        "sha256": "b0f5a5002896466e3092298cdf7fac785e7705b62bf6d65dd5a4c266740af2d3",
+        "matches_main": true
+      },
+      {
+        "url": "js/personal-ui.js?v=20261201-1",
+        "file": "js/personal-ui.js",
+        "status": 200,
+        "sha256": "280e8f3d3c08b36c16c3af508a8da062b6f1b520057f2bce66aaf02a3f9debb2",
+        "matches_main": true
+      },
+      {
+        "url": "js/common.js?v=20261201-4",
+        "file": "js/common.js",
+        "status": 200,
+        "sha256": "b0f5a5002896466e3092298cdf7fac785e7705b62bf6d65dd5a4c266740af2d3",
+        "matches_main": true
+      },
+      {
+        "url": "js/comparison.js?v=20261201-1",
+        "file": "js/comparison.js",
+        "status": 200,
+        "sha256": "ae6ac30340651185ac9735ef7c34b068285d62bb0c7aac74858751666af84800",
+        "matches_main": true
+      },
+      {
+        "url": "js/map-markers.js?v=20261021-2",
+        "file": "js/map-markers.js",
+        "status": 200,
+        "sha256": "4c6829b393b9635b20ba2b3b8f44c1e7a9426da20036bbb2a5d3b96a0e9996b8",
+        "matches_main": true
+      },
+      {
+        "url": "js/common.js?v=20261201-1",
+        "file": "js/common.js",
+        "status": 200,
+        "sha256": "b0f5a5002896466e3092298cdf7fac785e7705b62bf6d65dd5a4c266740af2d3",
+        "matches_main": true
+      },
+      {
+        "url": "js/personal-data.js?v=20261201-1",
+        "file": "js/personal-data.js",
+        "status": 200,
+        "sha256": "db949fdddad64b558a479df65fbc245ef5f8897797fc0d9a85e51bdad6619c4d",
+        "matches_main": true
+      },
+      {
+        "url": "js/map.js?v=20261201-5",
+        "file": "js/map.js",
+        "status": 200,
+        "sha256": "f68b8c2a64fe838cbda4ee650859c0bc1e1be7d91b711aac28b414a25868a897",
+        "matches_main": true
+      }
+    ]
+  },
+  "public_webgl": {
+    "url": "https://michu173.github.io/Jura-Startplatzkompass/karte.html",
+    "started": "2026-12-01T12:27:46.549Z",
+    "checks": [
+      {
+        "name": "liberty: all 30 individual circles in overview without fans",
+        "result": "pass"
+      },
+      {
+        "name": "liberty: fans hidden at 11.49 and visible at 11.5",
+        "result": "pass"
+      },
+      {
+        "name": "positron: all 30 individual circles in overview without fans",
+        "result": "pass"
+      },
+      {
+        "name": "positron: fans hidden at 11.49 and visible at 11.5",
+        "result": "pass"
+      },
+      {
+        "name": "swisstopo: all 30 individual circles in overview without fans",
+        "result": "pass"
+      },
+      {
+        "name": "swisstopo: fans hidden at 11.49 and visible at 11.5",
+        "result": "pass"
+      },
+      {
+        "name": "Rapid style switching restores four overlays and all markers",
+        "result": "pass"
+      },
+      {
+        "name": "Both Schwengimatt positions and selected lower variant survive style change",
+        "result": "pass"
+      },
+      {
+        "name": "Wind N: correct list/source counts and URL",
+        "result": "pass"
+      },
+      {
+        "name": "Wind E: correct list/source counts and URL",
+        "result": "pass"
+      },
+      {
+        "name": "Wind W: correct list/source counts and URL",
+        "result": "pass"
+      },
+      {
+        "name": "Wind persists through compass navigation and reset clears it",
+        "result": "pass"
+      },
+      {
+        "name": "tablet: no horizontal overflow, usable canvas and visible controls",
+        "result": "pass"
+      },
+      {
+        "name": "phone: no horizontal overflow, usable canvas and visible controls",
+        "result": "pass"
+      },
+      {
+        "name": "No application, MapLibre or map-resource failures",
+        "result": "pass"
+      }
+    ],
+    "pageErrors": [],
+    "mapErrors": [],
+    "httpErrors": [],
+    "failures": [],
+    "browser": "154.0.8037.57",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "result": "pass",
+    "finished": "2026-12-01T12:28:40.568Z"
+  },
+  "public_feature_checks": {
+    "browser": "154.0.8037.57",
+    "url": "https://michu173.github.io/Jura-Startplatzkompass/",
+    "checks": [
+      {
+        "name": "Comparison shows both launch variants and unresolved direction",
+        "width": 1366
+      },
+      {
+        "name": "Site detail displays stored source uncertainty",
+        "width": 1366
+      },
+      {
+        "name": "Personal note and favourite persist after reload",
+        "width": 1366
+      },
+      {
+        "name": "Wind, favourites view and comparison survive compass-to-map navigation",
+        "width": 1366
+      },
+      {
+        "name": "Map variant exposes return planning, stored dates and official briefing links",
+        "width": 1366
+      },
+      {
+        "name": "Offline map download excludes private notes and renders without requests",
+        "width": 1366
+      },
+      {
+        "name": "Map detail restores row focus, fits the viewport and emits no uncaught errors",
+        "width": 1366
+      },
+      {
+        "name": "Comparison shows both launch variants and unresolved direction",
+        "width": 390
+      },
+      {
+        "name": "Site detail displays stored source uncertainty",
+        "width": 390
+      },
+      {
+        "name": "Personal note and favourite persist after reload",
+        "width": 390
+      },
+      {
+        "name": "Wind, favourites view and comparison survive compass-to-map navigation",
+        "width": 390
+      },
+      {
+        "name": "Map variant exposes return planning, stored dates and official briefing links",
+        "width": 390
+      },
+      {
+        "name": "Offline map download excludes private notes and renders without requests",
+        "width": 390
+      },
+      {
+        "name": "Map detail restores row focus, fits the viewport and emits no uncaught errors",
+        "width": 390
+      }
+    ]
+  },
+  "local_acceptance": {
+    "node_regressions": 58,
+    "end_to_end_checks": 14,
+    "webgl_checks": 15,
+    "return_planning_cases": 7,
+    "comparison_checks": 45,
+    "favourites_notes_checks": 43,
+    "source_context_cases": 6,
+    "briefing_cases": 4,
+    "offline_reference_checks": 22
+  },
+  "limits": [
+    "Chromium desktop and responsive viewport emulation only. Native iPhone Safari remains unverified.",
+    "Managed Chromium blocks file:// navigation. The downloaded bytes rendered in an offline browser context without network requests."
+  ]
+}
