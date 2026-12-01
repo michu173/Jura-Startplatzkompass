@@ -1,3 +1,4 @@
+import {sourceContextHTML} from './source-context.js?v=20261201-1';
 import {LAUNCH_WIND_DIRECTIONS,matchesLaunchWind} from './launch-wind.js?v=20261021-1';
 import {PLANNING_SECTIONS,returnPlanningHTML} from './return-planning.js?v=20261201-1';
 /** Shared data and presentation utilities. All displayed start-site facts come from ../daten/startplaetze.json. */
@@ -65,7 +66,7 @@ export function sitePoints(r){
 export function labelAltitude(n){if(n===null||n===undefined||n==='')return 'Höhe unbekannt';return `${esc(n)} m`}
 export function badge(r,w){const v=suit(r,w);return v?`<span class="suit ${suitClass(v)}">${esc(v)}</span>`:'';}
 export function matchWeatherChoices(select,keys){keys.forEach(k=>{const opt=document.createElement('option');opt.value=k;opt.textContent=k;select.appendChild(opt);});}
-export function detailHTML(r,pt=null,compact=false){
+export function detailHTML(r,pt=null,compact=false,data=null){
  const candidate=pt?[pt.lat,pt.lon]:r.gps;
  const gps=validCoordinates(candidate)?candidate:null;
  const coordinates=Array.isArray(gps)?`${Number(gps[0]).toFixed(5)}, ${Number(gps[1]).toFixed(5)}`:'Nicht hinterlegt';
@@ -75,11 +76,11 @@ export function detailHTML(r,pt=null,compact=false){
  const highlighted=['Gefahren','Regeln und Einschränkungen'];
  const html=Object.entries(sections).filter(([k])=>!PLANNING_SECTIONS.includes(k)).map(([k,v])=>v?`<section class="detail-section ${highlighted.includes(k)?'important':''}"><div class="detail-heading"><span class="section-icon">${icons[k]||'·'}</span><h3>${esc(k)}</h3></div><p>${esc(v)}</p></section>`:'').join('');
  const variants=r.launch_variants?.length?`<div class="variant-note">Getrennte Startpositionen: ${sitePoints(r).map(v=>pt?`<button type="button" class="mini-action" data-point-id="${esc(v.id)}" aria-pressed="${v.id===pt.id}">${esc(v.name)} (${labelAltitude(v.alt)})</button>`:`<a href="https://www.google.com/maps?q=${encodeURIComponent([v.lat,v.lon].join(','))}" target="_blank" rel="noopener noreferrer">${esc(v.name)} (${labelAltitude(v.alt)}) ↗</a>`).join(' · ')}</div>`:'';
- const planning=returnPlanningHTML(r,{launchName:pt?.name||r.Startplatz,coordinates,maps,sourceURL:r.Quellenlink},esc);
+ const planning=returnPlanningHTML(r,{launchName:pt?.name||r.Startplatz,coordinates,maps,sourceURL:null},esc);
  return `${compact ? '' : `<div class="site-detail-head"><span class="priority p-${prio(r)}">${prio(r)}</span><div><div class="eyebrow">${esc(r.loc_class||'Startplatz')} · ${esc(r['Für dich']||'')}</div><h2>${esc(pt?.name||r.Startplatz)}</h2><div class="site-subline">${labelAltitude(pt?.alt??r['Höhe m'])} ü. M. · Startwind <strong>${esc(r.Startwind||'unbekannt')}</strong> · ${esc(r.schwierigkeit_kanonisch||'unbekannt')}</div></div></div>`}
  <div class="meta-strip"><span>Schwierigkeit <strong>${esc(r.schwierigkeit_kanonisch||'unbekannt')}</strong></span><span>Thermik <strong>${esc(r.Thermik||'–')}</strong></span><span>XC <strong>${esc(r.XC||'–')}</strong></span><span>Start-GPS <strong>${esc(coordinates)}</strong></span></div>
- ${variants}${planning}${html}
- <p class="detail-disclaimer">Planungshilfe, keine Startfreigabe. Aktuelles Wetter, Luftraum, Betriebsregeln, Start und Landung vor jedem Flug prüfen. Stand der Datenerhebung: Oktober 2026.</p>`;
+ ${variants}${sourceContextHTML(r,data)}${planning}${html}
+ <p class="detail-disclaimer">Planungshilfe, keine Startfreigabe. Aktuelles Wetter, Luftraum, Betriebsregeln, Start und Landung vor jedem Flug prüfen.</p>`;
 }
 export function el(id){return document.getElementById(id)}
 export function renderError(where,message){where.innerHTML=`<div class="load-error"><strong>Startplatzdaten konnten nicht geladen werden.</strong><p>${esc(message)}</p><p>Die Website muss über GitHub Pages oder einen lokalen Webserver geöffnet werden, nicht direkt per <code>file://</code>.</p></div>`}

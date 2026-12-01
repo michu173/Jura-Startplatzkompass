@@ -1,11 +1,12 @@
+import {sourceStatusHTML} from './source-context.js?v=20261201-1';
 import {createPersonalUI} from './personal-ui.js?v=20261201-1';
-import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,badge,labelAltitude,detailHTML,renderError,DEFAULT_FILTERS,filtersFromSearch,writeFilters,sitePoints} from './common.js?v=20261201-1';
+import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,badge,labelAltitude,detailHTML,renderError,DEFAULT_FILTERS,filtersFromSearch,writeFilters,sitePoints} from './common.js?v=20261201-2';
 import {createComparison} from './comparison.js?v=20261201-1';
 const state=filtersFromSearch(window.location.search);
 let data,comparison,personal;
 function cardHTML(r){
  const abbrev=r.aggregation_abschnitte?.['Start und Gelände']||r['Startplatz / Schwierigkeit']||'';
- return `<div class="comparison-card-shell"><details class="site-card" data-id="${r.id}"><summary><div class="card-row"><span class="priority p-${prio(r)}">${prio(r)}</span><div style="min-width:0;flex:1"><h3>${esc(r.Startplatz)}<span data-personal-marker="${r.id}">${esc(personal?.marker(r.id)||'')}</span></h3><div class="sub">${labelAltitude(r['Höhe m'])} ü. M. · Startwind ${esc(r.Startwind)}</div></div>${badge(r,state.weather)}</div><p class="description">${esc(abbrev)}</p><div class="card-bottom"><div class="tagrow"><span class="small-tag">${esc(r.loc_class)}</span><span class="small-tag">XC · ${esc(r.XC)}</span></div><span class="card-expand">Details ansehen ↓</span></div></summary><div class="card-details">${detailHTML(r,null,true)}${personal?.detailHTML(r)||''}</div></details>${comparison.buttonHTML(r)}</div>`;
+ return `<div class="comparison-card-shell"><details class="site-card" data-id="${r.id}"><summary><div class="card-row"><span class="priority p-${prio(r)}">${prio(r)}</span><div style="min-width:0;flex:1"><h3>${esc(r.Startplatz)}<span data-personal-marker="${r.id}">${esc(personal?.marker(r.id)||'')}</span></h3><div class="sub">${labelAltitude(r['Höhe m'])} ü. M. · Startwind ${esc(r.Startwind)}</div></div>${badge(r,state.weather)}</div><p class="description">${esc(abbrev)}</p><div class="card-bottom"><div class="tagrow"><span class="small-tag">${esc(r.loc_class)}</span><span class="small-tag">XC · ${esc(r.XC)}</span>${sourceStatusHTML(r,data)}</div><span class="card-expand">Details ansehen ↓</span></div></summary><div class="card-details">${detailHTML(r,null,true,data)}${personal?.detailHTML(r)||''}</div></details>${comparison.buttonHTML(r)}</div>`;
 }
 function render(){if(!data)return;
  const active=document.activeElement,panel=active?.closest('[data-personal-site]');

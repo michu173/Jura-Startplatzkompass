@@ -36,10 +36,11 @@ with sync_playwright() as p:
             assert 'keinen Parkplatz, Landeplatz oder ÖV-Halt' in panel.inner_text()
             assert 'aktuelle Fahrpläne sind nicht hinterlegt' in panel.inner_text()
             links = panel.locator('a')
-            assert links.count() == 2
-            assert links.nth(1).inner_text() == 'Startposition in Google Maps ↗'
+            assert links.count() == 1
+            assert panel.locator('xpath=..').locator('.source-context a').count() >= 1
+            assert links.first.inner_text() == 'Startposition in Google Maps ↗'
             if filename == 'karte.html':
-                assert links.nth(1).get_attribute('href').endswith('47.29128%2C7.67795')
+                assert links.first.get_attribute('href').endswith('47.29128%2C7.67795')
             toggle = panel.locator('summary')
             toggle.focus()
             page.keyboard.press('Enter')
