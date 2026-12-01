@@ -1,5 +1,5 @@
 import {createPersonalUI} from './personal-ui.js?v=20261201-1';
-import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,suit,suitClass,detailHTML,sitePoints,renderError,labelAltitude,DEFAULT_FILTERS,filtersFromSearch,writeFilters} from './common.js?v=20261201-1';
+import {loadData,esc,el,matchWeatherChoices,sortAndFilter,prio,suit,suitClass,detailHTML,sitePoints,renderError,labelAltitude,DEFAULT_FILTERS,filtersFromSearch,writeFilters} from './common.js?v=20261201-2';
 import {DIFFICULTY_COLORS,markerProperties,windImage} from './map-markers.js?v=20261021-2';
 const styles={
  liberty:'https://tiles.openfreemap.org/styles/liberty',
@@ -68,7 +68,7 @@ function updateList(){
 function closeDetail(){if(!selected)return;selected=null;el('detail').classList.remove('visible');el('detail').setAttribute('aria-hidden','true');el('shade').classList.remove('visible');document.body.classList.remove('details-open');detailMode();syncMap();updateSelection();(lastFocus?.isConnected?lastFocus:el('search')).focus({preventScroll:true});}
 function openPoint(pt,fly,variantFocus=false){
  if(!pt)return;if(!selected)lastFocus=document.activeElement===document.body?el('search'):document.activeElement;selected=pt;
- el('detail-content').innerHTML=detailHTML(pt.site,pt)+personal.detailHTML(pt.site);
+ el('detail-content').innerHTML=detailHTML(pt.site,pt,false,db)+personal.detailHTML(pt.site);
  personal.bindDetails(el('detail-content'));
  el('detail').classList.add('visible');el('detail').setAttribute('aria-hidden','false');el('shade').classList.add('visible');document.body.classList.add('details-open');
  el('detail').querySelector('.detail-scroll').scrollTop=0;
