@@ -1,8 +1,9 @@
 {
   "status": "PASS",
-  "checks": 34,
+  "checks": 42,
   "results": [
     "compass keeps wind=N membership",
+    "favourite rerender preserves action focus",
     "multiline note persists exactly",
     "notes are text only",
     "favourites-only composes with wind filter",
@@ -35,9 +36,16 @@
     "malformed-data warning visible",
     "malformed storage remains untouched on edit",
     "explicit clear removes only feature storage",
-    "clear keeps unrelated keys"
+    "clear keeps unrelated keys",
+    "removing visible favourite restores focus to stable filter",
+    "throttled history preserves favourite view with new wind in navigation",
+    "throttled history removes disabled favourite view from navigation",
+    "map throttled history keeps disabled favourite view and current wind in navigation",
+    "Native Space favourite toggle restores action focus",
+    "Native Enter favourite toggle restores action focus",
+    "Native keyboard removal of filtered favourite restores filter focus"
   ],
-  "browser": "System Chromium via Python Playwright, 430 × 932 viewport, ephemeral context; external provider requests blocked",
+  "browser": "System Chromium via Python Playwright, 430 × 932 viewport, ephemeral context; external provider requests blocked; additional native keyboard checks at 390 × 844",
   "node_tests": {
     "passed": 32,
     "command": "node --experimental-vm-modules --test --test-isolation=none tests/*.test.js"
@@ -45,9 +53,9 @@
   "source_sha256": {
     "daten/startplaetze.json": "68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a",
     "js/personal-data.js": "db949fdddad64b558a479df65fbc245ef5f8897797fc0d9a85e51bdad6619c4d",
-    "js/personal-ui.js": "95c4bd18a98ae2785d0eb93846f2aa5e37b17bdeb377b3f4fd17dfc57a41547b",
-    "js/index.js": "e4aa8fb04df364047cf93937c44666c2fbf2a33412e1770168e85fdcc476cb73",
-    "js/map.js": "c9ca6b31e99b04cae9760973a65918640f1b6b42fcacaaa8fc528985a1471b15",
+    "js/personal-ui.js": "aeec482f69c12e384b3eb235678d80e3fd92fe8e464486d25a7ef22ff866d04e",
+    "js/index.js": "670f85fc0be9920fc213d708924500d0d42b806d494474aa89c9916f35c60976",
+    "js/map.js": "aab8be5ff61e6ee0d6d84765a8c226ff283c9c1af239d97a5aa55452a4c3d361",
     "index.html": "49c22a9b080406545e74abefad238e911d2003d89afa490b990cb9320bc834b5",
     "karte.html": "22cbaa2a3e19ac19fac616a0f6785dc040a2c9789076822c4536e2587d05bd01",
     "styles.css": "923bc12c8dd135be04213133555dd5c7b701fb4a28fa0173c472ed789629e5ac"

@@ -59,7 +59,7 @@ function updateList(){
  syncMap();
  if(selected&&!visible.some(r=>r.id===selected.site.id))closeDetail();
  el('priorities').querySelectorAll('button').forEach(b=>{const active=b.dataset.priority===state.priority;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
- updateSelection();writeFilters(state);
+ updateSelection();writeFilters(state);personal.syncNavigation();
 }
 function closeDetail(){if(!selected)return;selected=null;el('detail').classList.remove('visible');el('detail').setAttribute('aria-hidden','true');el('shade').classList.remove('visible');document.body.classList.remove('details-open');detailMode();syncMap();updateSelection();(lastFocus?.isConnected?lastFocus:el('search')).focus({preventScroll:true});}
 function openPoint(pt,fly,variantFocus=false){

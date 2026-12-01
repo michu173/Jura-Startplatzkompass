@@ -19,6 +19,27 @@ async def main():
         await page.goto(base.rstrip('/') + '/tests/personal-browser-check.html', wait_until='domcontentloaded')
         await page.wait_for_function("document.querySelector('#result').textContent !== 'RUNNING'", timeout=30000)
         result = json.loads(await page.locator('#result').inner_text())
+        if result['status'] == 'PASS':
+            keyboard_context = await browser.new_context(viewport={'width': 390, 'height': 844})
+            keyboard = await keyboard_context.new_page()
+            await keyboard.goto(base.rstrip('/') + '/index.html')
+            await keyboard.locator('.site-card[data-id="10"] > summary').click()
+            button = keyboard.locator('.site-card[data-id="10"] [data-personal-favourite]')
+            for key, expected in [('Space', 'true'), ('Enter', 'false')]:
+                await button.focus()
+                await keyboard.keyboard.press(key)
+                assert await button.get_attribute('aria-pressed') == expected
+                assert await button.evaluate('(node)=>document.activeElement===node')
+                result['results'].append(f'Native {key} favourite toggle restores action focus')
+            await keyboard.keyboard.press('Space')
+            await keyboard.locator('[data-personal-filter]').check()
+            await button.focus()
+            await keyboard.keyboard.press('Enter')
+            assert await keyboard.locator('.site-card').count() == 0
+            assert await keyboard.locator('[data-personal-filter]').evaluate('(node)=>document.activeElement===node')
+            result['results'].append('Native keyboard removal of filtered favourite restores filter focus')
+            result['checks'] = len(result['results'])
+            await keyboard_context.close()
         print(json.dumps(result, indent=2, ensure_ascii=False))
         await browser.close()
         if result['status'] != 'PASS':

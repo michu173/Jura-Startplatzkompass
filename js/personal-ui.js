@@ -12,7 +12,13 @@ export function createPersonalUI(sites,host,onChange){
   find('[data-personal-status]').textContent=[message,store.warning].filter(Boolean).join(' ');
  }
  function notify(kind){update();onChange(kind);}
- function writeView(){const url=new URL(window.location.href);url.searchParams.delete('favourites');if(onlyFavourites)url.searchParams.set('favourites','1');try{window.history.replaceState(null,'',url);}catch{}}
+ function syncNavigation(){
+  document.querySelectorAll('.topnav a[href],a.brand[href]').forEach(anchor=>{
+   const target=new URL(anchor.getAttribute('href'),window.location.href);target.searchParams.delete('favourites');
+   if(onlyFavourites)target.searchParams.set('favourites','1');anchor.href=target.href;
+  });
+ }
+ function writeView(){const url=new URL(window.location.href);url.searchParams.delete('favourites');if(onlyFavourites)url.searchParams.set('favourites','1');try{window.history.replaceState(null,'',url);}catch{}syncNavigation();}
  filter.addEventListener('input',()=>{onlyFavourites=filter.checked;writeView();notify('filter');});
  find('[data-personal-export]').addEventListener('click',()=>{
   const blob=new Blob([store.export()],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
@@ -37,6 +43,7 @@ export function createPersonalUI(sites,host,onChange){
  window.addEventListener('storage',event=>{if(event.key===PERSONAL_KEY||event.key===null){store.reload();notify('external');}});
  update();
  return {
+  syncNavigation,
   filter(rows){return onlyFavourites?rows.filter(s=>store.get(s.id).favourite):rows;},
   marker(id){const entry=store.get(id);return `${entry.favourite?' ★':''}${entry.note?' · Notiz':''}`;},
   reset(){onlyFavourites=false;filter.checked=false;writeView();update();},

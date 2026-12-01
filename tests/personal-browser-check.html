@@ -13,7 +13,8 @@ try{
  check(doc.querySelectorAll('.site-card').length===10,'compass keeps wind=N membership');
  const site=doc.querySelector('.site-card'),id=Number(site.dataset.id);site.open=true;
  const text='Zeile 1\n</textarea><img src=x onerror="window.pwned=true"> & persönlich';
- input(doc,`#personal-note-${id}`,text);click(doc,'[data-personal-save]');click(doc,'[data-personal-favourite]');
+ input(doc,`#personal-note-${id}`,text);click(doc,'[data-personal-save]');doc.querySelector('[data-personal-favourite]').focus();click(doc,'[data-personal-favourite]');
+ check(doc.activeElement.matches('[data-personal-favourite]'),'favourite rerender preserves action focus');
  check(JSON.parse(localStorage.getItem(PERSONAL_KEY)).sites[id].note===text,'multiline note persists exactly');
  check(!frame.contentWindow.pwned&&!doc.querySelector('.personal-panel img'),'notes are text only');
  input(doc,'[data-personal-filter]',true);
@@ -74,6 +75,20 @@ try{
  click(doc,'[data-personal-favourite]');check(localStorage.getItem(PERSONAL_KEY)==='{broken','malformed storage remains untouched on edit');
  click(doc,'[data-personal-clear]');check(localStorage.getItem(PERSONAL_KEY)===null,'explicit clear removes only feature storage');
  check(localStorage.getItem('personal-test-unrelated')==='keep','clear keeps unrelated keys');
+ doc.querySelector('.site-card').open=true;doc.querySelector('[data-personal-favourite]').focus();click(doc,'[data-personal-favourite]');input(doc,'[data-personal-filter]',true);
+ doc.querySelector('[data-personal-favourite]').focus();click(doc,'[data-personal-favourite]');
+ check(doc.activeElement.matches('[data-personal-filter]'),'removing visible favourite restores focus to stable filter');
+ input(doc,'[data-personal-filter]',false);
+ frame.contentWindow.history.replaceState=()=>{throw new Error('throttled');};
+ input(doc,'[data-personal-filter]',true);input(doc,'#launchWind','S');
+ let nav=new URL(doc.querySelector('.topnav a[href*="karte"]').href);
+ check(nav.searchParams.get('favourites')==='1'&&nav.searchParams.get('wind')==='S','throttled history preserves favourite view with new wind in navigation');
+ input(doc,'[data-personal-filter]',false);input(doc,'#launchWind','N');nav=new URL(doc.querySelector('.topnav a[href*="karte"]').href);
+ check(!nav.searchParams.has('favourites')&&nav.searchParams.get('wind')==='N','throttled history removes disabled favourite view from navigation');
+ localStorage.setItem(PERSONAL_KEY,JSON.stringify({version:1,sites:{10:{favourite:true,note:''}}}));doc=await load('../karte.html?favourites=1&wind=N');
+ frame.contentWindow.history.replaceState=()=>{throw new Error('throttled');};input(doc,'[data-personal-filter]',false);input(doc,'#launchWind','E');
+ nav=new URL(doc.querySelector('.topnav a[href*="index"]').href);
+ check(!nav.searchParams.has('favourites')&&nav.searchParams.get('wind')==='E','map throttled history keeps disabled favourite view and current wind in navigation');
  localStorage.removeItem('personal-test-unrelated');out.textContent=JSON.stringify({status:'PASS',checks:results.length,results},null,2);
 }catch(error){out.textContent=JSON.stringify({status:'FAIL',error:error.stack,results},null,2);}
 </script>
