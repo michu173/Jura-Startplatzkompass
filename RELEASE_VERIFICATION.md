@@ -1,3 +1,13 @@
+# Published release — 1 December 2026
+
+Marker PR #6 and launch-wind PR #7 are merged and published. Main runtime is `2f2d3382aa9f041c2127de21b0d93f22ddda01bf` (marker merge `c91177dde0f5f2a5266d847f4c65accb39b8d2db`). [Stability tests](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46604670572) and [Pages](https://github.com/michu173/Jura-Startplatzkompass/actions/runs/46604668467) succeeded for the exact final merge.
+
+Fresh local checks passed 22 marker / 27 wind-filter named regressions and 11 / 15 actual Chromium/SwiftShader WebGL checks. After deployment, all nine published runtime/data files matched merged main byte-for-byte, and 15 further actual public-browser WebGL checks passed with live providers. The release shows every filtered launch as an individual difficulty-coloured circle with its A–D priority; direction fans appear from zoom 11.5. Independent launch-wind controls preserve URL state across list/map navigation and reset.
+
+Canonical JSON SHA-256 remains `68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a`; no source facts, coordinates, IDs or variants were changed. The dataset was not re-reviewed for factual freshness on this release date. Native iPhone Safari, hardware performance and Windows Edge remain unverified. [Detailed deployment/file/browser record](docs/release-20261201.json).
+
+The candidate/not-published statements in earlier marker/filter documents and the older handover below describe their pre-merge checkpoints. This release record supersedes those publication limits. Features 2–7 remain separate development/review work and are not part of this runtime release.
+
 # Release verification — 21 October 2026
 
 Current continuation: direct public-file parity and actual published-map WebGL checks now pass. The current verification below supersedes the older blocked-public-access and WebGL-disabled records. Native-device acceptance remains separate.
