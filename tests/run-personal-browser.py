@@ -38,6 +38,18 @@ async def main():
             assert await keyboard.locator('.site-card').count() == 0
             assert await keyboard.locator('[data-personal-filter]').evaluate('(node)=>document.activeElement===node')
             result['results'].append('Native keyboard removal of filtered favourite restores filter focus')
+            await keyboard_context.route('https://**/*', lambda route: route.abort())
+            await keyboard.goto(base.rstrip('/') + '/karte.html?q=Schwengimatt')
+            row = keyboard.locator('.site-row[data-id="10"]')
+            await row.focus()
+            await keyboard.keyboard.press('Enter')
+            favourite = keyboard.locator('#detail-content [data-personal-favourite]')
+            await favourite.focus()
+            await keyboard.keyboard.press('Space')
+            assert await favourite.get_attribute('aria-pressed') == 'true'
+            await keyboard.keyboard.press('Escape')
+            assert await row.evaluate('(node)=>node===document.activeElement')
+            result['results'].append('Map detail restores focus to the replaced launch row after a favourite change')
             result['checks'] = len(result['results'])
             await keyboard_context.close()
         print(json.dumps(result, indent=2, ensure_ascii=False))
