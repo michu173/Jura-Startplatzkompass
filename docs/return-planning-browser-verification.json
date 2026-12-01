@@ -1,0 +1,112 @@
+{
+  "browser": "Headless Chromium; CSS viewport emulation, no native-device claim",
+  "results": [
+    {
+      "page": "index.html",
+      "width": 390,
+      "checks": [
+        "single panel",
+        "selected launch",
+        "original landing/access",
+        "unknown destinations/timetables",
+        "source and launch links",
+        "keyboard disclosure",
+        "panel layout",
+        "no page errors"
+      ],
+      "page_errors": [],
+      "map_library_available": null,
+      "screenshot": "/tmp/return-planning-390-index.html.png"
+    },
+    {
+      "page": "karte.html",
+      "width": 390,
+      "checks": [
+        "single panel",
+        "selected launch",
+        "original landing/access",
+        "unknown destinations/timetables",
+        "source and launch links",
+        "keyboard disclosure",
+        "panel layout",
+        "no page errors"
+      ],
+      "page_errors": [],
+      "map_library_available": false,
+      "screenshot": "/tmp/return-planning-390-karte.html.png"
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "checks": [
+        "single panel",
+        "selected launch",
+        "original landing/access",
+        "unknown destinations/timetables",
+        "source and launch links",
+        "keyboard disclosure",
+        "panel layout",
+        "no page errors"
+      ],
+      "page_errors": [],
+      "map_library_available": null,
+      "screenshot": "/tmp/return-planning-768-index.html.png"
+    },
+    {
+      "page": "karte.html",
+      "width": 768,
+      "checks": [
+        "single panel",
+        "selected launch",
+        "original landing/access",
+        "unknown destinations/timetables",
+        "source and launch links",
+        "keyboard disclosure",
+        "panel layout",
+        "no page errors"
+      ],
+      "page_errors": [],
+      "map_library_available": false,
+      "screenshot": "/tmp/return-planning-768-karte.html.png"
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "checks": [
+        "single panel",
+        "selected launch",
+        "original landing/access",
+        "unknown destinations/timetables",
+        "source and launch links",
+        "keyboard disclosure",
+        "panel layout",
+        "no page errors"
+      ],
+      "page_errors": [],
+      "map_library_available": null,
+      "screenshot": "/tmp/return-planning-1440-index.html.png"
+    },
+    {
+      "page": "karte.html",
+      "width": 1440,
+      "checks": [
+        "single panel",
+        "selected launch",
+        "original landing/access",
+        "unknown destinations/timetables",
+        "source and launch links",
+        "keyboard disclosure",
+        "panel layout",
+        "no page errors"
+      ],
+      "page_errors": [],
+      "map_library_available": false,
+      "screenshot": "/tmp/return-planning-1440-karte.html.png"
+    },
+    {
+      "page": "index.html?q=Brandberg",
+      "width": 390,
+      "uncertainty_checks": 2
+    }
+  ]
+}

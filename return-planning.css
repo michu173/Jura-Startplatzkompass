@@ -1,0 +1,18 @@
+/* Shared return planning in compass cards and the map detail sheet. */
+.return-planning{margin-top:14px;padding:14px;border:1px solid #bfd9d2;border-radius:12px;background:#f2f8f5;min-width:0;overflow-wrap:anywhere}
+.return-planning-head{display:flex;align-items:center;gap:9px}
+.return-planning-head h3{margin:0;font-size:15px;line-height:1.35}
+.return-planning p{font-size:12px;line-height:1.65;color:#426067;margin:7px 0;white-space:pre-line}
+.return-planning-location{padding:10px;background:#fff;border:1px solid #dce9e3;border-radius:8px}
+.return-planning .detail-section{padding:11px 0}
+.return-planning-return{border-top:1px solid #dce9e3;padding:10px 0}
+.return-planning h4{font-size:12px;margin:0;color:#244f49}
+.return-planning-context{border-top:1px solid #dce9e3;padding:10px 0;font-size:12px}
+.return-planning-context summary{cursor:pointer;font-weight:750;color:#285b53;min-height:30px;padding:5px 0}
+.return-planning-context summary:focus-visible{outline:3px solid #84c3b8;outline-offset:2px}
+.return-planning-context dl{margin:7px 0}
+.return-planning-context dt{font-weight:750;margin:8px 0 3px}
+.return-planning-context dd{margin:0;color:#426067;white-space:pre-line}
+.return-planning .return-planning-unknown{border-top:1px solid #dce9e3;padding-top:10px;font-size:11px}
+.return-planning .detail-links{padding-top:7px}
+@media(max-width:380px){.return-planning{padding:11px}.return-planning .detail-links a{width:100%}}
