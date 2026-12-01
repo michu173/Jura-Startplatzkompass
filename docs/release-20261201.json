@@ -1,0 +1,132 @@
+{
+  "main": "2f2d3382aa9f041c2127de21b0d93f22ddda01bf",
+  "marker_merge": "c91177dde0f5f2a5266d847f4c65accb39b8d2db",
+  "ci_run": 46604670572,
+  "pages_run": 46604668467,
+  "node_regressions": 27,
+  "published_browser": {
+    "url": "https://michu173.github.io/Jura-Startplatzkompass/karte.html",
+    "started": "2026-12-01T08:13:20.064Z",
+    "checks": [
+      {
+        "name": "liberty: all 30 individual circles in overview without fans",
+        "result": "pass"
+      },
+      {
+        "name": "liberty: fans hidden at 11.49 and visible at 11.5",
+        "result": "pass"
+      },
+      {
+        "name": "positron: all 30 individual circles in overview without fans",
+        "result": "pass"
+      },
+      {
+        "name": "positron: fans hidden at 11.49 and visible at 11.5",
+        "result": "pass"
+      },
+      {
+        "name": "swisstopo: all 30 individual circles in overview without fans",
+        "result": "pass"
+      },
+      {
+        "name": "swisstopo: fans hidden at 11.49 and visible at 11.5",
+        "result": "pass"
+      },
+      {
+        "name": "Rapid style switching restores four overlays and all markers",
+        "result": "pass"
+      },
+      {
+        "name": "Both Schwengimatt positions and selected lower variant survive style change",
+        "result": "pass"
+      },
+      {
+        "name": "Wind N: correct list/source counts and URL",
+        "result": "pass"
+      },
+      {
+        "name": "Wind E: correct list/source counts and URL",
+        "result": "pass"
+      },
+      {
+        "name": "Wind W: correct list/source counts and URL",
+        "result": "pass"
+      },
+      {
+        "name": "Wind persists through compass navigation and reset clears it",
+        "result": "pass"
+      },
+      {
+        "name": "tablet: no horizontal overflow, usable canvas and visible controls",
+        "result": "pass"
+      },
+      {
+        "name": "phone: no horizontal overflow, usable canvas and visible controls",
+        "result": "pass"
+      },
+      {
+        "name": "No application, MapLibre or map-resource failures",
+        "result": "pass"
+      }
+    ],
+    "pageErrors": [],
+    "mapErrors": [],
+    "httpErrors": [],
+    "failures": [],
+    "browser": "154.0.8037.57",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "result": "pass",
+    "finished": "2026-12-01T08:14:12.807Z"
+  },
+  "published_files": {
+    "main": "2f2d3382aa9f041c2127de21b0d93f22ddda01bf",
+    "at": "2026-12-01T08:13:18.873791+00:00",
+    "files": [
+      {
+        "path": "index.html",
+        "sha256": "890de4d21debaa933bdfec6b7dcc43ee61e6ec65f3925831aed9bb461fefd679",
+        "matches_main": true
+      },
+      {
+        "path": "karte.html",
+        "sha256": "2cac30fc582d4c4ab2e1ed0bce3836a9c4e7bbbec0aae17e2f058f93151a2153",
+        "matches_main": true
+      },
+      {
+        "path": "styles.css",
+        "sha256": "69734a73de4c3f3459acd9a78e58d4c9c0dbbd9b00309ad382824adc39749f24",
+        "matches_main": true
+      },
+      {
+        "path": "js/common.js",
+        "sha256": "e4be34b682627dded1cd7a540dc82ba826732e1f63042d8ee670678ba49cf2d1",
+        "matches_main": true
+      },
+      {
+        "path": "js/index.js",
+        "sha256": "f41be64edc4dcaa8c0e96eefaac755e9d9b54770e98f62a20c8509155db7c337",
+        "matches_main": true
+      },
+      {
+        "path": "js/map.js",
+        "sha256": "d3e55a1909c6716840a78f35f022154b9723e34e1055ef58b6de559cdacd1698",
+        "matches_main": true
+      },
+      {
+        "path": "js/map-markers.js",
+        "sha256": "4c6829b393b9635b20ba2b3b8f44c1e7a9426da20036bbb2a5d3b96a0e9996b8",
+        "matches_main": true
+      },
+      {
+        "path": "js/launch-wind.js",
+        "sha256": "f5532b9271b409c3d79525fd8da24d8b6a94adeac64297ab0d8c3fe38e3a5e97",
+        "matches_main": true
+      },
+      {
+        "path": "daten/startplaetze.json",
+        "sha256": "68e4e782fecb4b1e48c44b8fc8abcd95ab4868bf85275caaf1ed3de80c609c2a",
+        "matches_main": true
+      }
+    ]
+  }
+}

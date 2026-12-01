@@ -1,3 +1,7 @@
+# Current published release — 1 December 2026
+
+Marker PR #6 and wind-filter PR #7 are merged and deployed at main `2f2d3382aa9f041c2127de21b0d93f22ddda01bf`. CI/Pages succeeded; all nine published runtime/data files match, all 27 regressions and 15 fresh actual public Chromium/SwiftShader WebGL checks passed. Dataset bytes remain unchanged. See RELEASE_VERIFICATION.md and docs/release-20261201.json. Older candidate/not-published and quota checkpoint statements below are historical. Features 2–7 are being prepared separately for review; do not treat their agent/local checks as published-feature acceptance.
+
 # Ordered backlog continuation — task 1 ready for review
 
 `feature/launch-wind-filter` / PR #7 is stacked on marker PR #6. Launch-wind controls on both pages, shared filtering/URL state, reset/navigation and responsive behaviour are implemented. All 27 named regressions and 32 actual Chromium/SwiftShader checks pass. See WIND_FILTER.md and FEATURE_ROADMAP.md for evidence and continuation. Task 2 is queued pending a fresh weekly-allowance report; the live meter is unavailable. No runtime merge or deployment has occurred. The marker/release records below are retained parent history.
