@@ -1,0 +1,15 @@
+# Analytics v1 — integration candidate (unpublished)
+
+Static analysis workspace at analyse/index.html. Based on the private v0.1 dashboard; existing measurement methodology and public launch data unchanged. Four views: overview, detail, comparison and training, plus data/methodology. Local import accepts legacy metrics CSV, report JSON, v1 gzip/JSON, v2 gzip/JSON with flightbook, geography, text analyses and training/coaching texts, and authorised GPX waypoints or GeoJSON Points. Data are in memory and clear/reload discards them. Invalid files roll back their changes. No private data, private repository paths or credentials are required by the public frontend.
+
+The private v2 exporter separately verifies original hashes, date, movement segment boundaries and timeline coordinates against the established analysis tool. It extends existing reports rather than recalculating or replacing them. No personal export is included here.
+
+Map: local SVG with WGS84 Web Mercator projection (or clearly labelled relative track when no absolute coordinates). Pan, zoom, fit, playback, synchronised time position, colour modes and imported hotspots. The optional national and aerial map tiles use the official XYZ format documented at https://docs.geo.admin.ch/visualize-data/xyz.html. Explicit opt-in reveals the viewed tile area to swisstopo; no raw tracks, reports or uploads. No remote scripts, fetch, persistence or telemetry. CSP blocks connections and restricts images to local resources and wmts.geo.admin.ch. The terrain profile uses existing DTM/DSM samples when present; separate relief/3D basemap not yet enabled. KK7 direct tile access/licence is not verified, so only authorised local point imports and a generic official link are offered.
+
+Comparison: choose 2–4 different segments; common geographic coordinates only, local time and circle/other filter, GPS altitude profile, full-segment metrics explicitly labelled. No weather adjustment or automatic judgement. Training overview separates logbook time and IGC movement time; imported text shown as plain text. Thermik laboratory contains all blocks, individual circle rates, radius proxy, centre drift and rising episodes. All figures are retrospective.
+
+Verification: existing 58 Node tests plus six synthetic analytics tests. A separate private harness exercised the full private archive and verified all geographic matches; original report objects unchanged except added geography. 19 existing Python measurement tests pass. Browser launch attempt failed because the Chromium executable is absent; real browser render, responsive/touch, live tiles and network observation remain unverified. No release acceptance or publication.
+
+Review priority: actual browser/UI acceptance on desktop/phone/tablet, tile opt-in network trace using synthetic data, comparison/thermal interactions, accessibility and performance. Then consider relief and authorised KK7 layers; no direct KK7 integration until rights/access are verified. Native Safari touch still needs real device.
+
+No merge or GitHub Pages deployment until explicit approval.
