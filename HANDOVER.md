@@ -153,3 +153,7 @@ Open `http://localhost:8000/` for the compass and `http://localhost:8000/karte.h
 ## Notes on packaging
 
 `website/` is the exact tracked project source at the pinned commit. `evidence/` is historical reference material (raw user screenshots, older generated reconciliations and spreadsheet, prior UI test captures), not files loaded by this website. `DATA_SOURCES.md` and `MISSING.md` describe what the archive does **not** independently validate or contain.
+
+### Analytics: public archive release decision (2026-12-31)
+
+Owner explicitly approved publication of the complete dashboard export and dashboard deployment. `analyse/data/flight-archive.json.gz` is the authorised derived snapshot, not the canonical flightbook or raw IGC originals. See `ANALYTICS.md` for scope, hash, limitations and verification. Preserve the existing public launch dataset. Additional local imports remain browser-only.

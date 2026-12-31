@@ -63,7 +63,7 @@ function merge(row,report=null){
 }
 let importing=false;
 async function importFiles(files){
- if(!files.length||importing)return;importing=true;$('files').disabled=true;$('clear').disabled=true;$('demo').disabled=true;stopPlayback();
+ if(!files.length||importing)return;importing=true;$('files').disabled=true;$('clear').disabled=true;$('demo').disabled=true;$('load-archive').disabled=true;stopPlayback();
  if(state.demo){resetPrivate();state.demo=false;state.selected=null}
  let success=0,errors=[];
  for(const f of files){const snapshot={flights:new Map(state.flights),reports:new Map(state.reports),book:new Map(state.book),analyses:new Map(state.analyses),training:state.training,coaching:state.coaching,hotspots:[...state.hotspots]};const previousSuccess=success;try{
@@ -77,7 +77,7 @@ async function importFiles(files){
    if(f.name.toLowerCase().endsWith('.csv')){const rows=csvRows(text);if('flug_nr' in rows[0]){mergeBook(rows);success+=rows.length}else for(const r of rows.map(validateSummary)){merge(r);success++}}
    else if(f.name.toLowerCase().endsWith('.gpx')){success+=importHotspots(text,true)}else {const j=JSON.parse(text);if(j.type==='FeatureCollection'){success+=importHotspots(j,false)}else{const reports=['paragliding-dashboard/1','paragliding-dashboard/2'].includes(j.schema)?j.reports:[j];if(!Array.isArray(reports)||reports.length>500)throw Error('Ungültiger Sammel-Export');if(j.schema==='paragliding-dashboard/2')importExtras(j);for(const r of reports){validateGeo(r);merge(reportSummary(r),r);success++}}}
  }catch(e){Object.assign(state,snapshot);success=previousSuccess;errors.push(f.name+': '+e.message)}}
- $('import-status').textContent=success+' Einträge verarbeitet.'+(errors.length?' '+errors.join(' · '):'');renderOverview();show('overview');importing=false;$('files').disabled=false;$('clear').disabled=false;$('demo').disabled=false;
+ $('import-status').textContent=success+' Einträge verarbeitet.'+(errors.length?' '+errors.join(' · '):'');renderOverview();show('overview');importing=false;$('files').disabled=false;$('clear').disabled=false;$('demo').disabled=false;$('load-archive').disabled=false;
 }
 function demo(){
  resetPrivate();state.selected=null;state.demo=true;
@@ -88,8 +88,8 @@ function demo(){
  $('import-status').textContent='12 künstliche Beispieldatensätze, davon ein interaktiver Beispieltrack – keine persönlichen Messwerte.';renderOverview();show('overview')
 }
 function show(view){
- if(view!=='detail'){$('online').checked=false;$('basemap').disabled=true;$('flight-map').replaceChildren();}
- document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==view));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+ if(view!=='detail'){$('online').checked=false;$('basemap').disabled=true;$('flight-map').replaceChildren();$('tile-status').textContent='';}
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==view));document.querySelectorAll('.nav').forEach(x=>{const active=x.dataset.view===view;x.classList.toggle('active',active);x.setAttribute('aria-current',active?'page':'false')});
  if(typeof stopPlayback==='function')stopPlayback();if(view==='detail')renderDetail();if(view==='compare')renderCompareOptions();if(view==='progress')renderProgress();
 }
 function rows(){const y=$('year').value,q=$('search').value.toLowerCase().trim();return allFlights().filter(x=>(!y||x.date.startsWith(y))&&(!q||String(x.flight).includes(q)||x.date.includes(q)||((x.start||'')+' '+(x.landing||'')).toLowerCase().includes(q)));}
@@ -97,7 +97,7 @@ function renderOverview(){
  const prev=$('year').value;const years=[...new Set(allFlights().map(r=>r.date.slice(0,4)))].sort().reverse();
  $('year').replaceChildren(el('option','Alle Jahre'));$('year').options[0].value='';for(const y of years){const o=el('option',y);o.value=y;$('year').append(o)}if(years.includes(prev))$('year').value=prev;
  const all=rows(),good=all.filter(x=>Number.isFinite(x.duration_s));
- $('data-notice').textContent=state.demo?'Demo mit künstlichen Beispieldaten – keine persönlichen Flüge geladen.':allFlights().length?`${allFlights().length} Flugakten · ${state.book.size} Logbucheinträge · ${state.reports.size} Detailberichte. Daten bleiben lokal.`:'Öffne die Vergleichs-CSV oder einen JSON-Bericht, um deine persönlichen Daten zu sehen.';
+ $('data-notice').textContent=state.demo?'Demo mit künstlichen Beispieldaten – keine persönlichen Flüge geladen.':allFlights().length?`${allFlights().length} Flugakten · ${state.book.size} Logbucheinträge · ${state.reports.size} Detailberichte. Zusätzlich importierte Dateien bleiben lokal.`:'Öffne die Vergleichs-CSV oder einen JSON-Bericht, um deine persönlichen Daten zu sehen.';
  $('count').textContent=all.length||'—';$('hours').textContent=good.length?htime(good.reduce((s,x)=>s+x.duration_s,0)):'—';
  const alts=all.map(x=>x.gps_max_m).filter(Number.isFinite);$('maxalt').textContent=alts.length?fmt(Math.max(...alts))+' m':'—';
  const bs=all.map(x=>x.qualified_blocks).filter(Number.isFinite);$('blocks').textContent=bs.length?fmt(bs.reduce((a,b)=>a+b,0)):'—';
@@ -134,7 +134,7 @@ function renderDetail(){
  $('segment').replaceChildren();r.segments.forEach((s,i)=>{const o=el('option','Abschnitt '+(i+1)+' · '+dur(s.base.duration_s));o.value=i;$('segment').append(o)});$('segment').value='0';renderSegment();
 }
 function renderSegment(){
- const s=current();if(!s)return;if(typeof resetMap==='function'){stopPlayback();resetMap();renderThermal(s)}const b=s.base,d=s.diagnostics,q=b.circle_blocks.filter(z=>z.qualified);
+ const s=current();if(!s)return;if(typeof resetMap==='function'){stopPlayback();$('online').checked=false;$('basemap').disabled=true;resetMap();renderThermal(s)}const b=s.base,d=s.diagnostics,q=b.circle_blocks.filter(z=>z.qualified);
  metricCards([['Flugzeit',dur(b.duration_s)+' min','Bewegungsabschnitt'],['GPS-Maximum',fmt(b.altitude_gps?.max_m)+' m','Absolute Höhe'],['Kreisfolgen',String(q.length),'Qualifiziert'],['Kandidaten Steigen',String(d.rising_episodes?.length??'–'),'Netto-Steigepisoden']]);
  $('time').max=b.duration_s;$('time').value=0;renderTime();renderPhases(d,b);renderContext(s);
  $('warnings').replaceChildren();const r=state.reports.get(state.selected);for(const w of [...(r.warnings||[]),...(r.limitations||[]),...(s.terrain?.limits||[])])$('warnings').append(el('li',String(w)));
@@ -144,7 +144,7 @@ function pathSegments(xs,ys,px,py){let parts=[],part=[];for(let i=0;i<xs.length;
 function renderTime(){
  const s=current();if(!s)return;const t=s.timeline,ts=indexed(t,'t_s'),time=Number($('time').value);const i=ts.reduce((best,x,j)=>Math.abs(x-time)<Math.abs(ts[best]-time)?j:best,0);
  $('clock').textContent=dur(ts[i]);const values=[['GPS','gps_m','m'],['Druck','pressure_m','m'],['Netto 30 s','rate_30s_m_s','m/s'],['Bodengeschw.','ground_speed_kmh','km/h']].map(([name,k,u])=>name+' '+fmt(indexed(t,k)[i],k==='rate_30s_m_s'?2:0)+' '+u);
- const dtm=indexed(t,'dtm')[i];if(Number.isFinite(dtm))values.push('GPS–DTM '+fmt(indexed(t,'gps_m')[i]-dtm)+' m (Modellwert)');
+ const dtm=indexed(t,'dtm')[i];if(Number.isFinite(dtm)&&Number.isFinite(indexed(t,'gps_m')[i]))values.push('GPS–DTM '+fmt(indexed(t,'gps_m')[i]-dtm)+' m (Modellwert)');
  $('point-info').textContent=values.join(' · ');renderAltitude(s,i);renderPath(s,i);if(typeof renderFlightMap==='function'){renderFlightMap(s,i);renderRate(s,i)}
 }
 function renderAltitude(s,idx){

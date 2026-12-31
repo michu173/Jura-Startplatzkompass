@@ -35,7 +35,7 @@ function importHotspots(input,gpx){
  if(!pts.length||pts.length>10000||pts.some(p=>!validLonLat(p[0],p[1])))throw Error('Hotspot-Koordinaten oder Anzahl ungültig');
  if(state.hotspots.length+pts.length>10000)throw Error('Maximal 10000 Hotspots');state.hotspots.push(...pts);return pts.length;
 }
-function resetPrivate(){stopPlayback();state.flights.clear();state.reports.clear();state.book.clear();state.analyses.clear();state.training='';state.coaching='';state.hotspots=[];$('online').checked=false;$('basemap').disabled=true;for(const id of ['flight-map','compare-map','analysis-text','training-text','coaching-text','monthly','compare-chart','compare-metrics','compare-select','thermal-lab','altchart','pathchart','context-detail','warnings','phasechart','blockchart','block-detail','point-info','detail-metrics','flight-title','flight-meta','detail-empty','map-caption','map-legend','clock','segment','rate-chart','flights','trend','scatter','data-notice','search','year','count','hours','maxalt','blocks','import-status'])$(id).replaceChildren();$('search').value='';$('window-start').value='0';$('window-end').value='';resetMap();}
+function resetPrivate(){stopPlayback();state.flights.clear();state.reports.clear();state.book.clear();state.analyses.clear();state.training='';state.coaching='';state.hotspots=[];$('online').checked=false;$('basemap').disabled=true;for(const id of ['flight-map','compare-map','analysis-text','training-text','coaching-text','monthly','compare-chart','compare-metrics','compare-select','thermal-lab','altchart','pathchart','context-detail','warnings','phasechart','blockchart','block-detail','point-info','detail-metrics','flight-title','flight-meta','detail-empty','map-caption','map-legend','clock','segment','rate-chart','speed-chart','tile-status','flights','trend','scatter','data-notice','search','year','count','hours','maxalt','blocks','import-status'])$(id).replaceChildren();$('search').value='';$('window-start').value='0';$('window-end').value='';resetMap();}
 const project=(lon,lat)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
 function mapPoints(seg){
  const t=seg.timeline,geo=seg.geography?.rows;
@@ -70,25 +70,29 @@ function renderFlightMap(s,idx){
 let mapHit=null;
 function drawMap(holder,tracks,view,geographic,interactive){
  const b=view.base||bounds(tracks.flatMap(t=>t.points));if(!b){blank(holder,'Keine Kartengeometrie.');return}
- const W=Math.max(holder.clientWidth,300),H=Math.max(holder.clientHeight,300),factor=Math.min(W,H)/b.span*(view.zoom||1);
+ const W=holder.clientWidth||300,H=holder.clientHeight||300,factor=Math.min(W,H)/b.span*(view.zoom||1);
  const X=x=>W/2+(x-b.cx)*factor+(view.dx||0),Y=y=>H/2+(y-b.cy)*factor+(view.dy||0);
  // Keep the SVG stable while scrubbing; pointer handlers survive redraws.
  let root=holder.querySelector('svg');if(!root){root=svg(holder,'Interaktive Flugkarte',W,H);if(interactive)installMapEvents(root);}
- root.setAttribute('viewBox',`0 0 ${W} ${H}`);const tileKey=JSON.stringify([W,H,b,view.zoom,view.dx,view.dy,interactive&&geographic&&$('online').checked,$('basemap').value]);let tiles=root.querySelector('g[data-tiles]');const reuse=tiles&&tiles.getAttribute('data-tiles')===tileKey;if(!reuse)tiles=svgEl('g',{'data-tiles':tileKey});root.replaceChildren(tiles);
+ root.setAttribute('viewBox',`0 0 ${W} ${H}`);const tileKey=JSON.stringify([W,H,b,view.zoom,view.dx,view.dy,interactive&&geographic&&$('online').checked,$('basemap').value]);let tiles=root.querySelector('g[data-tiles]');const reuse=tiles&&tiles.getAttribute('data-tiles')===tileKey;if(!reuse)tiles=svgEl('g',{'data-tiles':tileKey});if(!reuse)root.replaceChildren(tiles);else if(root.children)while(root.children.length>1)root.lastElementChild?root.lastElementChild.remove():root.children.pop();
  if(interactive)mapHit={points:tracks[0].points,X,Y,W,H};
  const online=interactive&&geographic&&$('online').checked;
+ if(interactive&&!online)$('tile-status').textContent='';
  if(online&&!reuse){
   const z=Math.max(1,Math.min(18,Math.round(Math.log2(factor/256)))),n=2**z,sz=factor/n;
-  const layer=$('basemap').value==='aerial'?'ch.swisstopo.swissimage':'ch.swisstopo.pixelkarte-farbe';
+  const [layer,ext]=({national:['ch.swisstopo.pixelkarte-farbe','jpeg'],aerial:['ch.swisstopo.swissimage','jpeg'],relief:['ch.swisstopo.swissalti3d-reliefschattierung','png']})[$('basemap').value]||['ch.swisstopo.pixelkarte-farbe','jpeg'];
   const startX=Math.max(0,Math.floor((b.cx+(-W/2-(view.dx||0))/factor)*n)),endX=Math.min(n-1,Math.floor((b.cx+(W/2-(view.dx||0))/factor)*n));
   const startY=Math.max(0,Math.floor((b.cy+(-H/2-(view.dy||0))/factor)*n)),endY=Math.min(n-1,Math.floor((b.cy+(H/2-(view.dy||0))/factor)*n));
-  if((endX-startX+1)*(endY-startY+1)<=80)for(let x=startX;x<=endX;x++)for(let y=startY;y<=endY;y++)tiles.append(svgEl('image',{x:X(x/n),y:Y(y/n),width:sz+.3,height:sz+.3,href:`https://wmts.geo.admin.ch/1.0.0/${layer}/default/current/3857/${z}/${x}/${y}.jpeg`}));
+  $('tile-status').textContent='Kartenkacheln werden geladen …';let loaded=0,failed=0,total=0;
+  const report=()=>{if(tiles.getAttribute('data-tiles')!==root.querySelector('g[data-tiles]')?.getAttribute('data-tiles')||!$('online').checked)return;$('tile-status').textContent=failed?'Kartenkacheln teilweise oder vollständig nicht verfügbar. Die Flugbahn bleibt sichtbar.':loaded===total?'':'Kartenkacheln werden geladen …'};
+  if((endX-startX+1)*(endY-startY+1)<=80)for(let x=startX;x<=endX;x++)for(let y=startY;y<=endY;y++){const image=svgEl('image',{x:X(x/n),y:Y(y/n),width:sz+.3,height:sz+.3});total++;image.addEventListener('load',()=>{loaded++;report()});image.addEventListener('error',()=>{failed++;report()});image.setAttribute('href',`https://wmts.geo.admin.ch/1.0.0/${layer}/default/current/3857/${z}/${x}/${y}.${ext}`);tiles.append(image)}
+  if(!total)$('tile-status').textContent='Keine Kacheln für diese Ansicht. Einpassen oder offline weiterfahren.';
  }
  for(let x=0;x<W;x+=80)line(root,x,0,x,H,'gridline',{stroke:'#bacac2','stroke-opacity':.45});
  for(let y=0;y<H;y+=80)line(root,0,y,W,y,'gridline',{stroke:'#bacac2','stroke-opacity':.45});
  for(const t of tracks){
   // Split at missing geometry / time gaps, never connect filtered-out phases.
-  let path='',lastColor=null;function flush(){if(path)root.append(svgEl('path',{d:path,stroke:lastColor,fill:'none','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));path=''}
+  let path='',lastColor=null;function flush(){if(path)root.append(svgEl('path',{d:path,'data-track':'true',stroke:lastColor,fill:'none','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));path=''}
   for(let i=1;i<t.points.length;i++){const a=t.points[i-1],p=t.points[i],c=typeof t.color==='function'?t.color(i):t.color;
    if(!a.xy||!p.xy||p.time-a.time>10||p.time<=a.time){flush();lastColor=null;continue}
    if(c!==lastColor){flush();lastColor=c}path+=(path?' L':'M')+X(a.xy[0])+','+Y(a.xy[1])+' L'+X(p.xy[0])+','+Y(p.xy[1]);
@@ -115,12 +119,15 @@ let timer=null;
 function stopPlayback(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='▶ Wiedergabe'}
 function play(){if(timer!==null){stopPlayback();return}const s=current();if(!s)return;if(+$('time').value>=+$('time').max)$('time').value=0;$('play').textContent='Ⅱ Pause';let last=performance.now();timer=setInterval(()=>{let now=performance.now();let next=Number($('time').value)+Math.max(1,Math.round((now-last)/1000*Number($('speed').value)));last=now;$('time').value=Math.min(next,+$('time').max);renderTime();if(next>=+$('time').max)stopPlayback()},1000)}
 function renderRate(s,idx){
- const ts=indexed(s.timeline,'t_s'),rs=indexed(s.timeline,'rate_30s_m_s'),speed=indexed(s.timeline,'ground_speed_kmh');
- const root=$('rate-chart');if(!rs.some(Number.isFinite)){blank(root,'Keine Rate / Geschwindigkeit.');return}
- const node=svg(root,'Netto-Druckhöhenrate'),g=axes(node,[0,Math.max(ts.at(-1),1)],domain([...rs,0]),{xlabel:'Zeit · Rate m/s',xformat:dur,dec:1});
- for(const p of pathSegments(ts,rs,g.x,g.y))node.append(svgEl('polyline',{points:p.map(z=>z.join(',')).join(' '),stroke:palette.teal,'stroke-width':2,fill:'none'}));
- line(node,g.x(ts[idx]),g.t,g.x(ts[idx]),g.H-g.b,'axis',{stroke:palette.red,'stroke-width':2});
- if(Number.isFinite(rs[idx]))chartPoint(node,g.x(ts[idx]),g.y(rs[idx]),4,palette.red,fmt(rs[idx],2)+' m/s');
+ const ts=indexed(s.timeline,'t_s');
+ for(const [id,col,label,unit] of [['rate-chart','rate_30s_m_s','Netto-Druckhöhenrate','m/s'],['speed-chart','ground_speed_kmh','Bodengeschwindigkeit','km/h']]){
+  const rs=indexed(s.timeline,col),root=$(id);if(!rs.some(Number.isFinite)){blank(root,'Keine Messwerte.');continue}
+  const node=svg(root,label),g=axes(node,[0,Math.max(ts.at(-1),1)],domain([...rs,0]),{xlabel:'Zeit · '+unit,xformat:dur,dec:1});
+  for(const p of pathSegments(ts,rs,g.x,g.y))node.append(svgEl('polyline',{points:p.map(z=>z.join(',')).join(' '),stroke:palette.teal,'stroke-width':2,fill:'none'}));
+  line(node,g.x(ts[idx]),g.t,g.x(ts[idx]),g.H-g.b,'axis',{stroke:palette.red,'stroke-width':2});
+  if(Number.isFinite(rs[idx]))chartPoint(node,g.x(ts[idx]),g.y(rs[idx]),4,palette.red,fmt(rs[idx],2)+' '+unit);
+  node.addEventListener('pointerdown',e=>{const pt=node.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const x=pt.matrixTransform(node.getScreenCTM().inverse()).x;$('time').value=Math.round(Math.max(0,Math.min(ts.at(-1),(x-g.l)/(g.W-g.r-g.l)*ts.at(-1))));renderTime()});
+ }
 }
 function renderThermal(s){
  const root=$('thermal-lab');root.replaceChildren();const bs=s.diagnostics.circle_block_detail||[];
@@ -159,3 +166,15 @@ $('online').addEventListener('change',()=>{$('basemap').disabled=!$('online').ch
 $('fit-track').addEventListener('click',()=>{resetMap();drawCurrentMap()});$('zoom-in').addEventListener('click',()=>zoomTrack(1.4));$('zoom-out').addEventListener('click',()=>zoomTrack(1/1.4));
 $('play').addEventListener('click',play);$('compare-update').addEventListener('click',renderComparison);window.addEventListener('resize',()=>{if(!$('detail').classList.contains('hidden'))drawCurrentMap()});
 renderOverview();
+
+// Fixed, same-origin archive URL. Local imports never become requests.
+async function loadPublicArchive(){
+ if(importing)return;const button=$('load-archive');button.disabled=true;$('files').disabled=true;$('demo').disabled=true;$('clear').disabled=true;
+ $('import-status').textContent='Öffentliches Flugarchiv wird geladen …';
+ try{const response=await fetch('./data/flight-archive.json.gz',{credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.blob();await importFiles([new File([blob],'flight-archive.json.gz')]);}
+ catch(e){$('import-status').textContent='Öffentliches Archiv nicht verfügbar: '+e.message+' · Erneut laden oder Datei lokal öffnen.';}
+ finally{button.disabled=false;$('files').disabled=false;$('demo').disabled=false;$('clear').disabled=false;}
+}
+$('load-archive').addEventListener('click',loadPublicArchive);
+// The script runs after the DOM is ready. Tests can exercise the import without a network.
+if(typeof window.location!=='undefined'&&window.location.protocol.startsWith('http'))loadPublicArchive();
