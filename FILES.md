@@ -31,3 +31,7 @@ Authority: the current GitHub branch and its commit history, not old handover ZI
 | `RELEASE_VERIFICATION.md` | Release commits, test evidence, live checks and acceptance limits |
 
 Old CSV/Excel/JSON exports and the 53 Burnair/SHV screenshots belong to the original handover package, not the runtime repository. They must not replace the maintained JSON. External MapLibre libraries, map styles, tiles and glyphs are runtime dependencies, not missing local files.
+
+Analytics candidate: analyse/index.html, analyse/style.css, analyse/app.js, analyse/workspace.js, tests/analytics.test.js and ANALYTICS.md. Code only; no private exports.
+
+- `analyse/data/flight-archive.json.gz` — explicitly approved public flight-analysis snapshot, automatically loaded by the dashboard. Source of truth remains the private repository; update only via verified export and explicit publication scope.

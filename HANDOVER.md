@@ -1,3 +1,7 @@
+# Analytics integration candidate — 31 December 2026
+
+Unpublished feature branch: see ANALYTICS.md for implementation, verification and remaining acceptance. Existing published site is unchanged. No personal data in the public source. Do not merge or deploy without explicit user approval.
+
 # Current published release — 1 December 2026
 
 Tasks 1–7 are live. The planning runtime is `11724e7e6741dd54ae5fd95d40d133b6e55eab56` after merging PRs #9–#14. CI and Pages succeeded. 20 runtime and data files matched the published bytes across 40 URLs, including cache-versioned references. All 58 Node regressions passed. On the public site, 15 Chromium/SwiftShader WebGL checks and 14 end-to-end feature checks passed across desktop and responsive viewports. The canonical dataset and map providers are unchanged. See [FEATURE_ROADMAP.md](FEATURE_ROADMAP.md) for merge commits and [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md) for evidence and remaining device checks.
@@ -149,3 +153,7 @@ Open `http://localhost:8000/` for the compass and `http://localhost:8000/karte.h
 ## Notes on packaging
 
 `website/` is the exact tracked project source at the pinned commit. `evidence/` is historical reference material (raw user screenshots, older generated reconciliations and spreadsheet, prior UI test captures), not files loaded by this website. `DATA_SOURCES.md` and `MISSING.md` describe what the archive does **not** independently validate or contain.
+
+### Analytics: public archive release decision (2026-12-31)
+
+Owner explicitly approved publication of the complete dashboard export and dashboard deployment. `analyse/data/flight-archive.json.gz` is the authorised derived snapshot, not the canonical flightbook or raw IGC originals. See `ANALYTICS.md` for scope, hash, limitations and verification. Preserve the existing public launch dataset. Additional local imports remain browser-only.
