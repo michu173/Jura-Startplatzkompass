@@ -88,6 +88,7 @@ function demo(){
  $('import-status').textContent='12 künstliche Beispieldatensätze, davon ein interaktiver Beispieltrack – keine persönlichen Messwerte.';renderOverview();show('overview')
 }
 function show(view){
+ if(view!=='detail'){$('online').checked=false;$('basemap').disabled=true;$('flight-map').replaceChildren();}
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==view));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
  if(typeof stopPlayback==='function')stopPlayback();if(view==='detail')renderDetail();if(view==='compare')renderCompareOptions();if(view==='progress')renderProgress();
 }
@@ -121,7 +122,7 @@ function scatter(rows){
  for(const r of rs)chartPoint(s,g.x(r.duration_s/60),g.y(r.qualified_gain_m),5,palette.teal,`Flug ${r.flight}: ${dur(r.duration_s)} min, ${fmt(r.qualified_gain_m)} m`,()=>selectFlight(r.flight));
  txt(s,61,14,'Blockgewinn (m)',{'font-size':10});
 }
-function selectFlight(n){state.selected=n;show('detail')}
+function selectFlight(n){$('online').checked=false;$('basemap').disabled=true;state.selected=n;show('detail')}
 function current(){const r=state.reports.get(state.selected);return r?.segments[Number($('segment').value)||0]}
 function metricCards(items){$('detail-metrics').replaceChildren();for(const [name,value,note] of items){const a=el('article',undefined,'metric');a.append(el('p',name),el('strong',value),el('small',note));$('detail-metrics').append(a)}}
 function renderDetail(){
@@ -144,7 +145,7 @@ function renderTime(){
  const s=current();if(!s)return;const t=s.timeline,ts=indexed(t,'t_s'),time=Number($('time').value);const i=ts.reduce((best,x,j)=>Math.abs(x-time)<Math.abs(ts[best]-time)?j:best,0);
  $('clock').textContent=dur(ts[i]);const values=[['GPS','gps_m','m'],['Druck','pressure_m','m'],['Netto 30 s','rate_30s_m_s','m/s'],['Bodengeschw.','ground_speed_kmh','km/h']].map(([name,k,u])=>name+' '+fmt(indexed(t,k)[i],k==='rate_30s_m_s'?2:0)+' '+u);
  const dtm=indexed(t,'dtm')[i];if(Number.isFinite(dtm))values.push('GPS–DTM '+fmt(indexed(t,'gps_m')[i]-dtm)+' m (Modellwert)');
- $('point-info').textContent=values.join(' · ');renderAltitude(s,i);renderPath(s,i);if(typeof renderFlightMap==='function')renderFlightMap(s,i)
+ $('point-info').textContent=values.join(' · ');renderAltitude(s,i);renderPath(s,i);if(typeof renderFlightMap==='function'){renderFlightMap(s,i);renderRate(s,i)}
 }
 function renderAltitude(s,idx){
  const t=s.timeline,ts=indexed(t,'t_s'),sets=[['gps_m',palette.teal],['pressure_m',palette.blue],['dtm',palette.terrain],['dsm','#8a618f']];

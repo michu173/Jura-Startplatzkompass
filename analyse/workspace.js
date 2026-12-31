@@ -35,7 +35,7 @@ function importHotspots(input,gpx){
  if(!pts.length||pts.length>10000||pts.some(p=>!validLonLat(p[0],p[1])))throw Error('Hotspot-Koordinaten oder Anzahl ungültig');
  if(state.hotspots.length+pts.length>10000)throw Error('Maximal 10000 Hotspots');state.hotspots.push(...pts);return pts.length;
 }
-function resetPrivate(){stopPlayback();state.flights.clear();state.reports.clear();state.book.clear();state.analyses.clear();state.training='';state.coaching='';state.hotspots=[];$('online').checked=false;$('basemap').disabled=true;for(const id of ['flight-map','compare-map','analysis-text','training-text','coaching-text','monthly','compare-chart','compare-metrics','compare-select','thermal-lab','altchart','pathchart','context-detail','warnings','phasechart','blockchart','block-detail','point-info','detail-metrics','flight-title','flight-meta','detail-empty','map-caption','map-legend','clock','segment','flights','trend','scatter','data-notice','search','year','count','hours','maxalt','blocks','import-status'])$(id).replaceChildren();$('search').value='';$('window-start').value='0';$('window-end').value='';resetMap();}
+function resetPrivate(){stopPlayback();state.flights.clear();state.reports.clear();state.book.clear();state.analyses.clear();state.training='';state.coaching='';state.hotspots=[];$('online').checked=false;$('basemap').disabled=true;for(const id of ['flight-map','compare-map','analysis-text','training-text','coaching-text','monthly','compare-chart','compare-metrics','compare-select','thermal-lab','altchart','pathchart','context-detail','warnings','phasechart','blockchart','block-detail','point-info','detail-metrics','flight-title','flight-meta','detail-empty','map-caption','map-legend','clock','segment','rate-chart','flights','trend','scatter','data-notice','search','year','count','hours','maxalt','blocks','import-status'])$(id).replaceChildren();$('search').value='';$('window-start').value='0';$('window-end').value='';resetMap();}
 const project=(lon,lat)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
 function mapPoints(seg){
  const t=seg.timeline,geo=seg.geography?.rows;
@@ -51,7 +51,7 @@ function bounds(pts){
 }
 const colors=['#08746a','#d97706','#4169a5','#a44c87'];
 const mapView={zoom:1,dx:0,dy:0,base:null};
-function resetMap(){Object.assign(mapView,{zoom:1,dx:0,dy:0,base:null});}
+function resetMap(){mapHit=null;Object.assign(mapView,{zoom:1,dx:0,dy:0,base:null});}
 function phaseAt(s,time){return (s.base.circles||[]).some(c=>time>=c.start_s&&time<=c.end_s)?'circle':'other'}
 function trackColor(s,i,mode,ranges){
  if(mode==='phase')return phaseAt(s,s.timeline.rows[i][s.timeline.columns.indexOf('t_s')])==='circle'?'#d97706':'#08746a';
@@ -65,8 +65,9 @@ function renderFlightMap(s,idx){
  const mode=$('track-mode').value,values=indexed(s.timeline,mode).filter(Number.isFinite),range=values.length?[Math.min(...values),Math.max(...values)]:[0,1];
  $('map-caption').textContent=(s.geography?'WGS84 · geografische Bahn':'Relative Bahn · keine geografische Lage')+($('online').checked&&s.geography?' · © swisstopo':' · offline');
  $('map-legend').textContent=mode==='rate_30s_m_s'?'Grün: > +0.3 m/s · Rot: < −0.3 m/s · Grau: Halten / fehlend':mode==='phase'?'Orange: GPS-Kreisbahn · Grün: andere Bahn':fmt(range[0])+'–'+fmt(range[1])+(mode==='gps_m'?' m GPS':' km/h')+' · Blau tief, Rot hoch · Grau fehlend';
- drawMap($('flight-map'),[{points,color:(i)=>trackColor(s,i,mode,range),selected:idx}],mapView,!!s.geography,true);
+ drawMap($('flight-map'),[{points,color:(i)=>trackColor(s,i,mode,range),selected:idx,blocks:$('show-blocks').checked?s.base.circle_blocks:[],episodes:$('show-rise').checked?s.diagnostics.rising_episodes:[]}],mapView,!!s.geography,true);
 }
+let mapHit=null;
 function drawMap(holder,tracks,view,geographic,interactive){
  const b=view.base||bounds(tracks.flatMap(t=>t.points));if(!b){blank(holder,'Keine Kartengeometrie.');return}
  const W=Math.max(holder.clientWidth,300),H=Math.max(holder.clientHeight,300),factor=Math.min(W,H)/b.span*(view.zoom||1);
@@ -74,6 +75,7 @@ function drawMap(holder,tracks,view,geographic,interactive){
  // Keep the SVG stable while scrubbing; pointer handlers survive redraws.
  let root=holder.querySelector('svg');if(!root){root=svg(holder,'Interaktive Flugkarte',W,H);if(interactive)installMapEvents(root);}
  root.setAttribute('viewBox',`0 0 ${W} ${H}`);const tileKey=JSON.stringify([W,H,b,view.zoom,view.dx,view.dy,interactive&&geographic&&$('online').checked,$('basemap').value]);let tiles=root.querySelector('g[data-tiles]');const reuse=tiles&&tiles.getAttribute('data-tiles')===tileKey;if(!reuse)tiles=svgEl('g',{'data-tiles':tileKey});root.replaceChildren(tiles);
+ if(interactive)mapHit={points:tracks[0].points,X,Y,W,H};
  const online=interactive&&geographic&&$('online').checked;
  if(online&&!reuse){
   const z=Math.max(1,Math.min(18,Math.round(Math.log2(factor/256)))),n=2**z,sz=factor/n;
@@ -91,6 +93,7 @@ function drawMap(holder,tracks,view,geographic,interactive){
    if(!a.xy||!p.xy||p.time-a.time>10||p.time<=a.time){flush();lastColor=null;continue}
    if(c!==lastColor){flush();lastColor=c}path+=(path?' L':'M')+X(a.xy[0])+','+Y(a.xy[1])+' L'+X(p.xy[0])+','+Y(p.xy[1]);
   }flush();
+  for(const [events,color] of [[t.blocks||[],'#d48c42'],[t.episodes||[],'#16845a']])for(const event of events){const pts=t.points.filter(p=>p.xy&&p.time>=event.start_s&&p.time<=event.end_s);if(pts.length){const point=pts[Math.floor(pts.length/2)];const mark=svgEl('circle',{cx:X(point.xy[0]),cy:Y(point.xy[1]),r:9,fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':event.qualified===false?'3 2':'none'});mark.append(svgEl('title',{},'Historischer Kandidat · '+dur(event.start_s)));root.append(mark)}}
   const good=t.points.filter(p=>p.xy);for(const [p,l,c] of [[good[0],interactive?'Start':'Fensterbeginn','#08746a'],[good.at(-1),interactive?'Ende':'Fensterende','#172d36']])if(p){chartPoint(root,X(p.xy[0]),Y(p.xy[1]),5,c,l)}
   const sel=t.points[t.selected];if(sel?.xy)chartPoint(root,X(sel.xy[0]),Y(sel.xy[1]),7,'#d54858','Zeitposition');
  }
@@ -100,10 +103,10 @@ function drawMap(holder,tracks,view,geographic,interactive){
  txt(root,12,H-12,online?'© swisstopo':geographic?'WGS84 · offline':'Relative Meter',{fill:'#172d36'});
 }
 function installMapEvents(root){
- const pointers=new Map();
- root.addEventListener('pointerdown',e=>{root.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);});
- root.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),next=[e.clientX,e.clientY];if(pointers.size===2){const other=[...pointers].find(([id])=>id!==e.pointerId)[1];const d=Math.hypot(old[0]-other[0],old[1]-other[1]);if(d>0)mapView.zoom=Math.max(.25,Math.min(64,mapView.zoom*Math.hypot(next[0]-other[0],next[1]-other[1])/d));}else{mapView.dx+=next[0]-old[0];mapView.dy+=next[1]-old[1]}pointers.set(e.pointerId,next);drawCurrentMap()});
- for(const type of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(type,e=>pointers.delete(e.pointerId));
+ const pointers=new Map();let moved=false;
+ root.addEventListener('pointerdown',e=>{root.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);moved=pointers.size>1});
+ root.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),next=[e.clientX,e.clientY];if(pointers.size===2){const other=[...pointers].find(([id])=>id!==e.pointerId)[1];const d=Math.hypot(old[0]-other[0],old[1]-other[1]);if(d>0)mapView.zoom=Math.max(.25,Math.min(64,mapView.zoom*Math.hypot(next[0]-other[0],next[1]-other[1])/d));}else{mapView.dx+=next[0]-old[0];mapView.dy+=next[1]-old[1]}pointers.set(e.pointerId,next);moved=true;drawCurrentMap()});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(type,e=>{if(type==='pointerup'&&!moved&&pointers.size===1&&mapHit){const rect=root.getBoundingClientRect(),x=(e.clientX-rect.left)*mapHit.W/rect.width,y=(e.clientY-rect.top)*mapHit.H/rect.height;let best=null,dist=25;for(const p of mapHit.points)if(p.xy){const d=Math.hypot(mapHit.X(p.xy[0])-x,mapHit.Y(p.xy[1])-y);if(d<dist){dist=d;best=p}}if(best){$('time').value=best.time;renderTime()}}pointers.delete(e.pointerId)});
  root.addEventListener('wheel',e=>{e.preventDefault();zoomTrack(e.deltaY<0?1.25:.8)},{passive:false});
 }
 function drawCurrentMap(){const s=current();if(!s)return;const ts=indexed(s.timeline,'t_s'),time=Number($('time').value);renderFlightMap(s,ts.reduce((b,x,i)=>Math.abs(x-time)<Math.abs(ts[b]-time)?i:b,0))}
@@ -111,6 +114,14 @@ function zoomTrack(z){mapView.zoom=Math.max(.25,Math.min(64,mapView.zoom*z));dra
 let timer=null;
 function stopPlayback(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='▶ Wiedergabe'}
 function play(){if(timer!==null){stopPlayback();return}const s=current();if(!s)return;if(+$('time').value>=+$('time').max)$('time').value=0;$('play').textContent='Ⅱ Pause';let last=performance.now();timer=setInterval(()=>{let now=performance.now();let next=Number($('time').value)+Math.max(1,Math.round((now-last)/1000*Number($('speed').value)));last=now;$('time').value=Math.min(next,+$('time').max);renderTime();if(next>=+$('time').max)stopPlayback()},1000)}
+function renderRate(s,idx){
+ const ts=indexed(s.timeline,'t_s'),rs=indexed(s.timeline,'rate_30s_m_s'),speed=indexed(s.timeline,'ground_speed_kmh');
+ const root=$('rate-chart');if(!rs.some(Number.isFinite)){blank(root,'Keine Rate / Geschwindigkeit.');return}
+ const node=svg(root,'Netto-Druckhöhenrate'),g=axes(node,[0,Math.max(ts.at(-1),1)],domain([...rs,0]),{xlabel:'Zeit · Rate m/s',xformat:dur,dec:1});
+ for(const p of pathSegments(ts,rs,g.x,g.y))node.append(svgEl('polyline',{points:p.map(z=>z.join(',')).join(' '),stroke:palette.teal,'stroke-width':2,fill:'none'}));
+ line(node,g.x(ts[idx]),g.t,g.x(ts[idx]),g.H-g.b,'axis',{stroke:palette.red,'stroke-width':2});
+ if(Number.isFinite(rs[idx]))chartPoint(node,g.x(ts[idx]),g.y(rs[idx]),4,palette.red,fmt(rs[idx],2)+' m/s');
+}
 function renderThermal(s){
  const root=$('thermal-lab');root.replaceChildren();const bs=s.diagnostics.circle_block_detail||[];
  if(!bs.length)root.append(el('p','Keine Kreisblöcke erkannt.'));
@@ -143,7 +154,7 @@ function renderProgress(){
  const t=el('table'),head=el('tr');for(const h of ['Monat','Flugbuch','Logbuchzeit','Detailberichte','IGC-Bewegungszeit'])head.append(el('th',h));t.append(head);
  for(const [k,m] of [...grouped].sort()){const tr=el('tr');for(const v of [k,m.book,m.durationCount?fmt(m.minutes)+' min':'–',m.tracks,m.tracks?htime(m.seconds):'–'])tr.append(el('td',String(v)));t.append(tr)}root.append(t);$('training-text').textContent=state.training||'Kein Trainingsplan importiert.';$('coaching-text').textContent=state.coaching||'Keine Coaching-Referenzen importiert.';
 }
-for(const id of ['track-mode','basemap','hotspots'])$(id).addEventListener('change',drawCurrentMap);
+for(const id of ['track-mode','basemap','hotspots','show-blocks','show-rise'])$(id).addEventListener('change',drawCurrentMap);
 $('online').addEventListener('change',()=>{$('basemap').disabled=!$('online').checked;drawCurrentMap()});
 $('fit-track').addEventListener('click',()=>{resetMap();drawCurrentMap()});$('zoom-in').addEventListener('click',()=>zoomTrack(1.4));$('zoom-out').addEventListener('click',()=>zoomTrack(1/1.4));
 $('play').addEventListener('click',play);$('compare-update').addEventListener('click',renderComparison);window.addEventListener('resize',()=>{if(!$('detail').classList.contains('hidden'))drawCurrentMap()});

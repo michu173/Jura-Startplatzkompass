@@ -1,0 +1,21 @@
+name: Analytics browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'analyse/**'
+      - 'tests/analytics-browser.cjs'
+      - '.github/workflows/analytics-browser.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/analytics-test" --no-audit --no-fund --ignore-scripts playwright@1.62.1
+      - run: "$RUNNER_TEMP/analytics-test/node_modules/.bin/playwright install --with-deps chromium"
+      - run: NODE_PATH="$RUNNER_TEMP/analytics-test/node_modules" node tests/analytics-browser.cjs
